@@ -112,6 +112,18 @@ git push -u origin feat/search
 
 ## 联合提交日历
 
+首页和算法页使用按日期分组的提交时间线，显示平台、头像、仓库、分支、提交说明及原始链接。项目页同步 GitHub Star 数，点击 README 旁的箭头可展开项目文档。
+
+## 在博客里创建栏目
+
+打开“手记”页面，点击分类旁的 **＋**。在弹窗内连接作者账号后，输入栏目名，点击“保存栏目”。栏目写入仓库的 `source/_data/columns.json`，随后自动发布；写文章时，将 `categories` 设为同名栏目即可归类。空栏目也会保留在分类栏中。
+
+作者登录使用 GitHub 精细授权令牌：在 GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens 中创建，仓库选择 **Only select repositories → wmy718.github.io**，Repository permissions 中将 **Contents** 设为 **Read and write**。在博客弹窗粘贴令牌即可连接。账号须为 `wmy718`。
+
+令牌只用于当前页面内的 GitHub 请求，退出或刷新后重新连接。首次授权在 GitHub 完成，栏目创建和保存直接在博客内完成。并发更新时页面会提示重试。
+
+## 手动更新统计
+
 `settings.json` 配置 GitHub/Gitee 账号、排除仓库和 Gitee 算法仓库列表。默认 Gitee 统计 `study_code`。
 
 ```powershell

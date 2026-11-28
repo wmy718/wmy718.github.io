@@ -1,0 +1,9 @@
+<ol class="commit-timeline">
+  <% groups.forEach(function(group) { %><li class="timeline-day"><h3 class="timeline-date"><time datetime="<%= group.date %>"><%= group.date %></time></h3><div class="timeline-entries">
+    <% group.commits.forEach(function(commit) { const platform=commit.platform==='github'?'GitHub':'Gitee'; %><article class="timeline-entry">
+      <div class="timeline-action"><svg class="push-icon" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 15V5m-4 4 4-4 4 4"/></svg><span>提交到 <a href="<%= commit.repositoryUrl %>" target="_blank" rel="noopener noreferrer"><%= commit.account %>/<%= commit.repo %></a><% if(commit.branch) { %> 的 <a href="<%= commit.repositoryUrl %>/tree/<%= encodeURIComponent(commit.branch) %>" target="_blank" rel="noopener noreferrer"><%= commit.branch %></a> 分支<% } %></span><span class="timeline-platform"><%= platform %></span></div>
+      <div class="timeline-commit"><% if(commit.avatar) { %><img class="commit-avatar" width="24" height="24" loading="lazy" src="<%= commit.avatar %>" alt="<%= commit.authorName %>的头像"><% } else { %><span class="commit-avatar avatar-initial" aria-hidden="true">m</span><% } %><a class="commit-sha" href="<%= commit.url %>" target="_blank" rel="noopener noreferrer"><%= commit.sha.slice(0,7) %></a><a class="commit-message" href="<%= commit.url %>" target="_blank" rel="noopener noreferrer"><%= commit.message || '更新代码' %></a><% if(commit.timestamp){ %><time class="commit-clock" datetime="<%= commit.timestamp %>"><%= date(commit.timestamp,'HH:mm') %></time><% } %></div>
+    </article><% }); %>
+  </div></li><% }); %>
+</ol>
+<% if(!groups.length) { %><p class="empty-state">还没有提交记录。</p><% } %>

@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { normalizeCommit, paginate, mergeSource } from './activity.mjs';
+import { renderReadme } from './presentation.mjs';
 
 const config = JSON.parse(await readFile(new URL('../settings.json', import.meta.url), 'utf8'));
 const dataURL = new URL('../source/data/activity.json', import.meta.url);
@@ -28,6 +29,7 @@ async function request(platform, path) {
 
 async function collect(platform) {
   const account = config[platform];
+  const profile = await request(platform, `/users/${account}`);
   const repos = await paginate(page => request(platform, `/users/${account}/repos?per_page=100&page=${page}&type=owner`));
   const selected = repos.filter(repo => !repo.private && !repo.fork && (platform === 'github' ? !config.excludeGithubRepos.includes(repo.name) : config.giteeRepos.includes(repo.path || repo.name)));
   const commits = [], repositories = [];
@@ -47,9 +49,25 @@ async function collect(platform) {
       if (commit) commits.push(commit);
       else skippedAuthors++;
     }
-    repositories.push({ name, title: repo.name, description: repo.description || '', language: repo.language || '', url: `https://${platform === 'github' ? 'github.com' : 'gitee.com'}/${account}/${name}`, updatedAt: repo.pushed_at || repo.updated_at, branch: repo.default_branch, stars: repo.stargazers_count || 0 });
+    let readmeHtml = '', readmeStatus = 'missing', readmeUrl = '';
+    if (platform === 'github') {
+      try {
+        const readme = await request(platform, `/repos/${account}/${encodeURIComponent(name)}/readme?ref=${encodeURIComponent(repo.default_branch)}`);
+        readmeHtml = renderReadme(Buffer.from(readme.content,'base64').toString('utf8'), { owner:account,name,branch:repo.default_branch,path:readme.path });
+        readmeStatus = 'ready';
+        readmeUrl = readme.html_url;
+      } catch(error) {
+        if(error.status !== 404 && error.status !== 409) {
+          const cached = previous.sources[platform]?.repositories?.find(item=>item.name===name);
+          readmeHtml = cached?.readmeHtml || '';
+          readmeUrl = cached?.readmeUrl || '';
+          readmeStatus = readmeHtml ? 'cached' : 'unavailable';
+        }
+      }
+    }
+    repositories.push({ name, title: repo.name, description: repo.description || '', language: repo.language || '', url: `https://${platform === 'github' ? 'github.com' : 'gitee.com'}/${account}/${name}`, updatedAt: repo.pushed_at || repo.updated_at, branch: repo.default_branch, stars: repo.stargazers_count || 0, readmeHtml, readmeStatus, readmeUrl });
   }
-  return { account, updatedAt: new Date().toISOString(), repositories, commits, skippedAuthors, scope: '公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外' };
+  return { account, authorName:profile.name || account, avatar:profile.avatar_url || '', updatedAt: new Date().toISOString(), repositories, commits, skippedAuthors, scope: '公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外' };
 }
 
 const sources = {};

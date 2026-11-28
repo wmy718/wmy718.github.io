@@ -1,11 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-28T11:25:05.648Z",
+  "checkedAt": "2026-11-28T11:42:48.741Z",
   "timezone": "Asia/Shanghai",
   "sources": {
     "github": {
       "account": "wmy718",
-      "updatedAt": "2026-11-28T11:24:57.761Z",
+      "authorName": "Minyu",
+      "avatar": "https://avatars.githubusercontent.com/u/203684646?v=4",
+      "updatedAt": "2026-11-28T11:42:42.153Z",
       "repositories": [
         {
           "name": "-",
@@ -15,7 +17,10 @@
           "url": "https://github.com/wmy718/-",
           "updatedAt": "2025-04-04T11:35:58Z",
           "branch": "main",
-          "stars": 0
+          "stars": 0,
+          "readmeHtml": "",
+          "readmeStatus": "missing",
+          "readmeUrl": ""
         },
         {
           "name": "burn-ai-service",
@@ -25,7 +30,10 @@
           "url": "https://github.com/wmy718/burn-ai-service",
           "updatedAt": "2026-10-12T08:29:21Z",
           "branch": "main",
-          "stars": 0
+          "stars": 0,
+          "readmeHtml": "<h2>Burn AI 服务与测试前端</h2>\n<p>本仓库用于交接独立烧伤与瘢痕 AI 服务，包含指标提取、决策树推理、八段结构化报告、SSE 日志，以及配套测试页面。</p>\n<h2>目录</h2>\n<table>\n<thead>\n<tr>\n<th>目录</th>\n<th>内容</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>burn-ai-service</code></td>\n<td>Java 17 / Spring Boot 后端，默认8091端口</td>\n</tr>\n<tr>\n<td><code>burn-ai-service-test-ui</code></td>\n<td>Node 原生代理与静态测试页面，默认5179端口，无需 npm install</td>\n</tr>\n<tr>\n<td><code>database</code></td>\n<td>11张当前配置表的结构、配置数据和一键导入 BAT</td>\n</tr>\n<tr>\n<td><code>scripts</code></td>\n<td>BAT 调用的内部辅助脚本</td>\n</tr>\n<tr>\n<td><code>docs/运行部署说明.md</code></td>\n<td>从数据库导入到启动、模型配置和验证的完整步骤</td>\n</tr>\n</tbody></table>\n<h2>快速开始</h2>\n<ol>\n<li>安装 JDK 17、Maven 3.9、Node.js 18或以上和 MySQL 8.0或以上。</li>\n<li>双击 <code>database/import-database.bat</code>，按提示输入 MySQL 连接信息。密码隐藏输入；目标库已有同名配置表时停止，避免覆盖。</li>\n<li>将 <code>burn-ai-service/config-example.bat</code> 复制为同目录的 <code>config-local.bat</code>，填写数据库密码和自己的千问 API key。</li>\n<li>双击 <code>burn-ai-service/start-backend.bat</code>。</li>\n<li>双击 <code>burn-ai-service-test-ui/start-test-ui.bat</code>，打开 <a href=\"http://127.0.0.1:5179\" target=\"_blank\" rel=\"noopener noreferrer\">http://127.0.0.1:5179</a> 。</li>\n<li>关闭时分别双击对应目录的 <code>stop-*.bat</code>。</li>\n</ol>\n<p>详细配置及 Linux 本地运行方法见 <a href=\"https://github.com/wmy718/burn-ai-service/blob/main/docs/%E8%BF%90%E8%A1%8C%E9%83%A8%E7%BD%B2%E8%AF%B4%E6%98%8E.md\" target=\"_blank\" rel=\"noopener noreferrer\">运行部署说明</a>。本仓库不包含患者业务库、历史执行记录、旧系统数据库或 Docker 部署材料。</p>\n<p>配置数据来自2026年10月12日本机当前数据库：烧伤74个指标、瘢痕78个指标。未从远端服务器同步本次交接期间的新修改。</p>\n",
+          "readmeStatus": "ready",
+          "readmeUrl": "https://github.com/wmy718/burn-ai-service/blob/main/README.md"
         }
       ],
       "commits": [
@@ -46,7 +54,9 @@
     },
     "gitee": {
       "account": "wzmilk",
-      "updatedAt": "2026-11-28T11:25:05.648Z",
+      "authorName": "旺仔牛奶",
+      "avatar": "https://foruda.gitee.com/avatar/1677211284024314320/10486093_wzmilk_1645804178.png",
+      "updatedAt": "2026-11-28T11:42:48.741Z",
       "repositories": [
         {
           "name": "study_code",
@@ -56,7 +66,10 @@
           "url": "https://gitee.com/wzmilk/study_code",
           "updatedAt": "2026-11-26T16:15:45+08:00",
           "branch": "master",
-          "stars": 0
+          "stars": 0,
+          "readmeHtml": "",
+          "readmeStatus": "missing",
+          "readmeUrl": ""
         }
       ],
       "commits": [
