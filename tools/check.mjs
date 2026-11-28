@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = path.resolve('public');
-const required = ['index.html', 'archives/index.html', 'projects/index.html', 'algorithms/index.html', 'about/index.html', '404.html', 'notes/git-first-commit/index.html', 'notes/publish-a-project/index.html', 'notes/two-code-histories/index.html', 'data/activity.json', 'data/search.json', 'js/main.mjs', 'js/activity-core.mjs', 'css/style.css'];
+const required = ['index.html', 'archives/index.html', 'projects/index.html', 'algorithms/index.html', 'about/index.html', '404.html', 'data/activity.json', 'data/search.json', 'js/main.mjs', 'js/activity-core.mjs', 'css/style.css'];
 for (const file of required) assert.ok((await stat(path.join(root, file))).size > 0, `缺少生成文件 ${file}`);
 
 async function walk(dir) {
@@ -41,7 +41,12 @@ assert.ok(!projects.includes('代码上传了，接着写写它'),'删除项目�
 const algorithms=await readFile(path.join(root,'algorithms/index.html'),'utf8');
 assert.ok(!algorithms.includes('algorithm-repo') && !algorithms.includes('一次提交，不一定是一道题'),'删除算法仓库卡和提醒区域');
 const archives=await readFile(path.join(root,'archives/index.html'),'utf8');
-assert.ok(archives.includes('id="column-add"') && archives.includes('id="author-login"'),'显示栏目创建与作者登录');
+assert.ok(!archives.includes('id="column-add"') && !archives.includes('id="author-login"') && !archives.includes('author-token'),'公开页面移除栏目创建与登录入口');
+assert.ok(!archives.includes('使用指南') && !archives.includes('博客说明'),'移除指南与博客说明栏目');
+assert.ok(archives.includes('data-category="算法笔记"'),'保留作者创建的算法笔记栏目');
+const mainScript=await readFile(path.join(root,'js/main.mjs'),'utf8');
+assert.ok(!mainScript.includes('setupColumns') && !mainScript.includes('columns-api.mjs'),'前端不再加载栏目写入功能');
+await assert.rejects(stat(path.join(root,'js/columns-api.mjs')),/ENOENT/);
 for(const phrase of ['写代码，','也写下','在项目里解决问题，在算法里练习思考。','这里存放代码之外，值得记录的部分。','每一格，都是一点进步','代码放在仓库，','思路留在这里。','项目的来龙去脉、一道题的解法、一次踩坑的复盘。写下来，下次就不必从头再来。']) assert.ok(home.includes(phrase),`保留指定文案：${phrase}`);
 for(const phrase of ['写下来，','让思考有迹可循。','项目实践、算法学习，以及一路积累的经验。']) assert.ok(archives.includes(phrase),`保留手记页文案：${phrase}`);
 for(const phrase of ['从一个想法，','到一份可以运行的代码。','这里连接我的 GitHub 项目，代码与开发记录都在仓库里。']) assert.ok(projects.includes(phrase),`保留项目页文案：${phrase}`);
@@ -50,5 +55,6 @@ assert.equal(data.timezone, 'Asia/Shanghai');
 assert.ok(data.sources.github && data.sources.gitee);
 assert.ok(!JSON.stringify(data).includes('ghp_'));
 const search = JSON.parse(await readFile(path.join(root, 'data/search.json'), 'utf8'));
-assert.ok(search.length >= 3);
+assert.ok(Array.isArray(search));
+assert.ok(search.every(post=>!['使用指南','博客说明'].includes(post.category)));
 console.log(`构建检查通过：${required.length} 个必要文件，${htmlCount} 个 HTML 页，所有站内资源链接可用。`);

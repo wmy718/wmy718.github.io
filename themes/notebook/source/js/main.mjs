@@ -185,41 +185,6 @@ $('.archive-filters')?.addEventListener('click',event=>{
   if(empty) empty.hidden=$$('[data-note-category]').some(note=>!note.hidden);
 });
 
-async function setupColumns(){
-  if(!$('#column-add')) return;
-  const {loginAuthor,saveColumn,normalizeColumn}=await import('./columns-api.mjs'+new URL(import.meta.url).search);
-  let authorization='';
-  const dialog=$('#column-dialog'), login=$('#author-login'), create=$('#column-create'), status=$('#column-status');
-  const message=(text,error=false)=>{status.textContent=text;status.classList.toggle('is-error',error);};
-  $('#column-add').addEventListener('click',()=>{dialog.showModal();(authorization?$('#column-name'):$('#author-token')).focus();});
-  $('#column-close').addEventListener('click',()=>dialog.close());
-  $('#author-logout').addEventListener('click',()=>{authorization='';login.hidden=false;create.hidden=true;message('已退出作者登录。');});
-  login.addEventListener('submit',async event=>{
-    event.preventDefault();
-    const candidate=$('#author-token').value.trim(), button=$('button[type=submit]',login);
-    $('#author-token').value='';
-    button.disabled=true;message('正在验证 GitHub 账号…');
-    try{await loginAuthor(candidate);authorization=candidate;login.hidden=true;create.hidden=false;message('已连接，可以创建栏目。');$('#column-name').focus();}
-    catch(error){message(error instanceof TypeError?'连接失败，请检查网络后重试。':error.message,true);}
-    finally{button.disabled=false;}
-  });
-  create.addEventListener('submit',async event=>{
-    event.preventDefault();
-    const button=$('button[type=submit]',create),logout=$('#author-logout');
-    try{
-      const name=normalizeColumn($('#column-name').value);
-      if($$('[data-category]').some(node=>node.dataset.category.normalize('NFKC').toLocaleLowerCase()===name.toLocaleLowerCase())) throw new Error('这个栏目已存在。');
-      button.disabled=true;logout.disabled=true;message('正在保存栏目…');
-      await saveColumn(authorization,name);
-      const filter=element('button',name,'filter-button');filter.type='button';filter.dataset.category=name;filter.setAttribute('aria-pressed','false');
-      $('.archive-filters').insertBefore(filter,$('#column-add'));
-      $('#column-name').value='';
-      message(`“${name}”已保存，网站正在自动发布。`);
-    }catch(error){message(error instanceof TypeError?'保存失败，请检查网络后重试。':error.message,true);}
-    finally{button.disabled=false;logout.disabled=false;}
-  });
-}
-
 $$('.prose pre').forEach(pre => {
   const code = $('code', pre);
   if (!code) return;
@@ -236,4 +201,3 @@ $$('.prose pre').forEach(pre => {
 
 setupSearch();
 setupActivity();
-setupColumns().catch(()=>{const status=$('#column-status');if(status)status.textContent='栏目管理加载失败，请刷新页面重试。';});
