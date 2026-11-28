@@ -22,8 +22,8 @@
   </header>
   <main id="main" class="wrap"><%- body %></main>
   <footer class="site-footer wrap">
-    <div><a class="footer-name" href="<%- url_for('/') %>">Minyu<span> / </span>技术手记</a><p>把遇到的问题，变成留下的答案。</p></div>
-    <div class="footer-links"><a href="https://github.com/wmy718" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://gitee.com/wzmilk" target="_blank" rel="noopener noreferrer">Gitee ↗</a><a href="<%- url_for('/about/') %>">关于这里</a><small>© <%= new Date().getFullYear() %> Minyu · Built with Hexo</small></div>
+    <div><a class="footer-name" href="<%- url_for('/') %>">Minyu<span> / </span>技术手记</a><p><%- editorial_lines('footer_text') %></p></div>
+    <div class="footer-links"><a href="https://github.com/wmy718" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://gitee.com/wzmilk" target="_blank" rel="noopener noreferrer">Gitee ↗</a><a href="<%- url_for('/about/') %>">关于这里</a><a href="https://minyu-blog-author.reassuringfly4.chatgpt.site/">作者登录</a><small>© <%= new Date().getFullYear() %> Minyu · Built with Hexo</small></div>
   </footer>
   <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
     <div class="search-head"><h2 id="search-title">在手记里找一找</h2><button class="text-button" id="search-close" type="button" aria-label="关闭搜索">关闭 ×</button></div>

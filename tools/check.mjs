@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const root = path.resolve('public');
-const required = ['index.html', 'archives/index.html', 'projects/index.html', 'algorithms/index.html', 'about/index.html', '404.html', 'data/activity.json', 'data/search.json', 'js/main.mjs', 'js/activity-core.mjs', 'css/style.css'];
+const required = ['index.html', 'archives/index.html', 'projects/index.html', 'algorithms/index.html', 'about/index.html', '404.html', 'data/activity.json', 'data/search.json', 'data/build.json', 'js/main.mjs', 'js/activity-core.mjs', 'css/style.css'];
 for (const file of required) assert.ok((await stat(path.join(root, file))).size > 0, `缺少生成文件 ${file}`);
 
 async function walk(dir) {
@@ -30,8 +30,8 @@ for (const file of (await walk(root)).filter(name => name.endsWith('.html'))) {
 }
 const data = JSON.parse(await readFile(path.join(root, 'data/activity.json'), 'utf8'));
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
-assert.ok(home.includes('id="commits-title">最近提交'), '首页应包含最近提交');
-assert.ok(home.includes('id="notes-title">最近的手记'), '首页应保留最近的手记');
+assert.ok(home.includes('id="commits-title"'), '首页应包含最近提交区域');
+assert.ok(home.includes('id="notes-title"'), '首页应保留最近手记区域');
 assert.ok(home.includes('class="commit-timeline"'), '提交记录应使用时间线');
 assert.ok(!home.includes('recent-commit-row'), '移除旧提交列表');
 assert.ok(/style\.css\?v=[a-f0-9]+/.test(home),'样式资源需要缓存版本');
@@ -47,10 +47,26 @@ assert.ok(archives.includes('data-category="算法笔记"'),'保留作者创建�
 const mainScript=await readFile(path.join(root,'js/main.mjs'),'utf8');
 assert.ok(!mainScript.includes('setupColumns') && !mainScript.includes('columns-api.mjs'),'前端不再加载栏目写入功能');
 await assert.rejects(stat(path.join(root,'js/columns-api.mjs')),/ENOENT/);
-for(const phrase of ['写代码，','也写下','在项目里解决问题，在算法里练习思考。','这里存放代码之外，值得记录的部分。','每一格，都是一点进步','代码放在仓库，','思路留在这里。','项目的来龙去脉、一道题的解法、一次踩坑的复盘。写下来，下次就不必从头再来。']) assert.ok(home.includes(phrase),`保留指定文案：${phrase}`);
-for(const phrase of ['写下来，','让思考有迹可循。','项目实践、算法学习，以及一路积累的经验。']) assert.ok(archives.includes(phrase),`保留手记页文案：${phrase}`);
-for(const phrase of ['从一个想法，','到一份可以运行的代码。','这里连接我的 GitHub 项目，代码与开发记录都在仓库里。']) assert.ok(projects.includes(phrase),`保留项目页文案：${phrase}`);
-for(const phrase of ['把一道题想明白，','再把思路写清楚。','算法代码保存在 Gitee，提交记录在这里连接起来。']) assert.ok(algorithms.includes(phrase),`保留算法页文案：${phrase}`);
+const editorial = JSON.parse(await readFile('source/_data/editorial.json', 'utf8'));
+const editorialPages = {
+  hero_before:home, hero_emphasis:home, hero_after:home, hero_description:home,
+  contribution_title:home, commits_title:home, notes_title:home, sidebar_title:home, sidebar_description:home,
+  archives_title:archives, archives_description:archives, projects_title:projects, projects_description:projects,
+  algorithms_title:algorithms, algorithms_description:algorithms, footer_text:home
+};
+assert.ok(editorial && typeof editorial === 'object' && !Array.isArray(editorial), '文案配置应为扁平对象');
+assert.deepEqual(Object.keys(editorial).sort(), Object.keys(editorialPages).sort(), '文案字段结构应稳定');
+const escapeEditorial = value => value.replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+for (const [key, rendered] of Object.entries(editorialPages)) {
+  assert.equal(typeof editorial[key], 'string', key + ' 应为字符串');
+  const expected = escapeEditorial(editorial[key]).replace(/\r\n?|\n/g, '<br>');
+  assert.ok(rendered.includes(expected), key + ' 应安全渲染配置文案');
+}
+assert.ok(home.includes('class="hand-underline"'), '保留主标题强调样式');
+assert.ok(home.includes('href="https://minyu-blog-author.reassuringfly4.chatgpt.site/">作者登录</a>'), '页脚提供作者后台入口');
+const build = JSON.parse(await readFile(path.join(root, 'data/build.json'), 'utf8'));
+assert.equal(build.commit, process.env.GITHUB_SHA || 'local');
+assert.ok(Number.isFinite(Date.parse(build.builtAt)), '发布信息包含构建时间');
 assert.equal(data.timezone, 'Asia/Shanghai');
 assert.ok(data.sources.github && data.sources.gitee);
 assert.ok(!JSON.stringify(data).includes('ghp_'));

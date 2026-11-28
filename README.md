@@ -114,9 +114,17 @@ git push -u origin feat/search
 
 首页和算法页使用按日期分组的提交时间线，显示平台、头像、仓库、分支、提交说明及原始链接。项目页同步 GitHub Star 数，点击 README 旁的箭头可展开项目文档。
 
-## 栏目维护
+## 作者后台
 
-栏目由作者维护。需要新增或调整栏目时，直接告诉 Codex 栏目名称；配置保存在 `source/_data/columns.json`。公开页面提供分类浏览，文章的 `categories` 与栏目同名即可归类。
+博客页脚的“作者登录”进入 [线上作者后台](https://minyu-blog-author.reassuringfly4.chatgpt.site/)。用 GitHub 的 `wmy718` 账号登录，可在不同电脑上管理栏目、笔记、页面文案与关于页。
+
+首次点击“使用 GitHub 登录”后，按预填配置确认私人作者应用，并将应用只安装到 `wmy718.github.io` 仓库。后续直接 GitHub 登录即可。
+
+“保存”写入云端工作区，“发布”把更改提交到 GitHub，由 Actions 构建上线。工作区会保留草稿和未发布修改；后台按版本检查多人或多窗口编辑，远程仓库有新提交时会提示同步。
+
+栏目可先创建再写文章，笔记有草稿/公开状态。页面文案在“网站文案”中按首页、手记、项目、算法和页脚分组修改。原文作为默认配置保留在 `source/_data/editorial.json`。
+
+后台源码：`D:\GITEE\personal-blog-author`。公开博客保持只读，编辑权限由后台验证 GitHub 账号与应用安装权限。
 
 ## 手动更新统计
 

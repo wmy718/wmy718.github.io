@@ -1,6 +1,6 @@
 <% const kind = page.kind || 'default'; const activity = site.data.activity || { sources: {} }; %>
 <% if (kind === 'projects') { %>
-<header class="page-intro"><span class="section-number">BUILD IN PUBLIC / 项目</span><h1>从一个想法，<br>到一份可以运行的代码。</h1><p>这里连接我的 GitHub 项目，代码与开发记录都在仓库里。</p></header>
+<header class="page-intro"><span class="section-number">BUILD IN PUBLIC / 项目</span><h1><%- editorial_lines('projects_title') %></h1><p><%- editorial_lines('projects_description') %></p></header>
 <div class="projects-caption"><span>公开项目 / <%= (activity.sources.github?.repositories || []).length %></span><a href="https://github.com/wmy718?tab=repositories" target="_blank" rel="noopener noreferrer">前往 GitHub ↗</a></div>
 <section class="projects-list" aria-label="GitHub 项目"><% (activity.sources.github?.repositories || []).forEach(function(repo, i) { %>
   <article class="project-row"><span class="project-index"><%= String(i + 1).padStart(2, '0') %></span><div class="project-content"><div class="project-title-row"><div><span class="tiny-label">GITHUB / <%= repo.language || 'SOURCE CODE' %></span><h2><a href="<%= repo.url %>" target="_blank" rel="noopener noreferrer"><%= repo.name === '-' ? '毕业设计' : repo.title %> ↗</a></h2></div><a class="project-stars" href="<%= repo.url %>/stargazers" target="_blank" rel="noopener noreferrer" aria-label="<%= repo.stars %> 个 Star"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2-4.5-4.4 6.3-.9Z"/></svg><span><%= repo.stars %></span></a></div><% if(repo.description) { %><p><%= repo.description %></p><% } %><div class="project-meta"><span>默认分支 <code><%= repo.branch %></code></span><% if (repo.updatedAt) { %><span>最近推送 <%= repo.updatedAt.slice(0,10) %></span><% } %></div>
@@ -8,7 +8,7 @@
   </div></article><% }); %>
 <% if (!(activity.sources.github?.repositories || []).length) { %><p class="empty-state">项目列表正在更新，<a href="https://github.com/wmy718">前往 GitHub 查看</a>。</p><% } %></section>
 <% } else if (kind === 'algorithms') { const gt = activity.sources.gitee || {}; %>
-<header class="page-intro"><span class="section-number">LEARN BY DOING / 算法</span><h1>把一道题想明白，<br>再把思路写清楚。</h1><p>算法代码保存在 Gitee，提交记录在这里连接起来。</p></header>
+<header class="page-intro"><span class="section-number">LEARN BY DOING / 算法</span><h1><%- editorial_lines('algorithms_title') %></h1><p><%- editorial_lines('algorithms_description') %></p></header>
 <section class="algorithm-log"><div class="section-heading"><div><span class="section-number">RECENT COMMITS</span><h2>最近的学习记录</h2></div><span class="muted">Gitee / Study_Code</span></div><%- partial('_partial/timeline',{groups:commit_timeline(recent_commits({sources:{gitee:gt}},12),activity)}) %></section>
 <% } else { %>
 <article class="standalone-page"><header class="page-intro"><span class="section-number">ABOUT / 关于这里</span><h1><%= page.title %></h1><p><%= page.description || '' %></p></header><div class="prose"><%- page.content %></div></article>

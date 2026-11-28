@@ -1,0 +1,18 @@
+{
+  "hero_before": "写代码，\n也写下",
+  "hero_emphasis": "思考",
+  "hero_after": "。",
+  "hero_description": "你好，我是 Minyu。\n在项目里解决问题，在算法里练习思考。\n这里存放代码之外，值得记录的部分。",
+  "contribution_title": "每一格，都是一点进步",
+  "commits_title": "最近提交",
+  "notes_title": "最近的手记",
+  "sidebar_title": "代码放在仓库，\n思路留在这里。",
+  "sidebar_description": "项目的来龙去脉、一道题的解法、一次踩坑的复盘。写下来，下次就不必从头再来。",
+  "archives_title": "写下来，\n让思考有迹可循。",
+  "archives_description": "项目实践、算法学习，以及一路积累的经验。",
+  "projects_title": "从一个想法，\n到一份可以运行的代码。",
+  "projects_description": "这里连接我的 GitHub 项目，代码与开发记录都在仓库里。",
+  "algorithms_title": "把一道题想明白，\n再把思路写清楚。",
+  "algorithms_description": "算法代码保存在 Gitee，提交记录在这里连接起来。",
+  "footer_text": "把遇到的问题，变成留下的答案。"
+}
