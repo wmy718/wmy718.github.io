@@ -157,6 +157,6 @@ Actions 在推送后运行，并计划每 6 小时刷新；定时任务可能延
 | `tools/activity.mjs` | 日期、作者归属、去重与统计 |
 | `.github/workflows/pages.yml` | 自动同步、测试、构建与发布 |
 
-页面内也提供三篇指南：Git 入门、项目与题解发布、双平台统计说明。
+Git 入门、项目与题解发布、双平台统计的参考指南保存在源码的 `docs/guides/`。
 
 参考：[Hexo GitHub Pages 官方文档](https://hexo.io/docs/github-pages)、[GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。
