@@ -1,0 +1,38 @@
+title: Minyu · 技术手记
+subtitle: 写代码，也写下思考。
+description: Minyu 的项目实践、算法笔记与技术手记。连接 GitHub 和 Gitee，记录每一天的进步。
+author: Minyu
+language: zh-CN
+timezone: Asia/Shanghai
+url: https://wmy718.github.io
+root: /
+permalink: notes/:title/
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+skip_render:
+  - data/**
+  - .nojekyll
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: []
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: false
+syntax_highlighter: ''
+highlight:
+  enable: false
+prismjs:
+  enable: false
+theme: notebook

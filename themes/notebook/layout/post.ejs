@@ -1,0 +1,5 @@
+<article class="post">
+  <header class="post-header"><a class="back-link" href="<%- url_for('/archives/') %>">← 返回全部手记</a><div class="post-meta"><span><%= page.categories.length ? page.categories.first().name : '手记' %></span><time datetime="<%= page.date.toISOString() %>"><%= page.date.format('YYYY.MM.DD') %></time><span>约 <%= Math.max(1, Math.ceil(strip_html(page.content).length / 400)) %> 分钟阅读</span></div><h1><%= page.title %></h1><p class="post-description"><%= page.description || '' %></p></header>
+  <div class="post-body"><div class="prose"><%- page.content %></div><aside class="post-toc"><span class="tiny-label">ON THIS PAGE</span><h2>文章目录</h2><%- toc(page.content, { list_number: false }) %><a class="toc-back" href="#main">回到顶部 ↑</a></aside></div>
+  <footer class="post-footer"><span>Minyu / 技术手记</span><a href="<%- url_for('/archives/') %>">继续翻阅 →</a></footer>
+</article>

@@ -1,0 +1,27 @@
+{
+  "name": "minyu-notes",
+  "version": "1.0.0",
+  "private": true,
+  "hexo": {
+    "version": "8.1.2"
+  },
+  "description": "Minyu 的个人技术手记，连接 GitHub 与 Gitee",
+  "scripts": {
+    "start": "hexo server --ip 127.0.0.1 --port 4000",
+    "build": "hexo clean && hexo generate",
+    "sync": "node tools/sync.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "new": "hexo new",
+    "check": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "hexo": "^8.1.1",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-marked": "^7.0.1",
+    "hexo-server": "^3.0.0"
+  }
+}

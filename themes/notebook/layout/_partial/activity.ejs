@@ -1,0 +1,9 @@
+<div class="activity-panel" data-activity>
+  <div class="activity-toolbar"><div class="segmented" role="group" aria-label="选择代码来源"><button type="button" data-source="all" aria-pressed="true">全部记录</button><button type="button" data-source="github" aria-pressed="false">GitHub</button><button type="button" data-source="gitee" aria-pressed="false">Gitee</button></div><label class="year-label">年份 <select id="activity-year" aria-label="选择统计年份"><option><%= new Date().getFullYear() %></option></select></label></div>
+  <div class="activity-summary" aria-live="polite"><strong id="total-count">—</strong><span>次代码提交</span><span class="summary-separator">/</span><span><b id="active-days">—</b> 个活跃日</span><span class="summary-separator">/</span><span>最长连续 <b id="longest-streak">—</b> 天</span></div>
+  <div class="heatmap-scroll" tabindex="0" role="region" aria-label="每日提交日历，可横向滚动"><div class="heatmap-months" id="heatmap-months"></div><div class="heatmap-body"><div class="heatmap-weekdays" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span></div><div id="heatmap" class="heatmap" role="group" aria-label="按日期选择查看提交"></div></div></div>
+  <div class="activity-bottom"><span id="activity-status" role="status">正在读取真实提交记录…</span><div class="legend"><span>少</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>多</span></div></div>
+  <details class="day-details" id="day-details"><summary id="day-summary">选择日历中的日期，查看当天提交</summary><ul id="day-commits"></ul></details>
+  <p class="activity-scope">公开仓库 · 默认分支 · 上海时区 · 相同提交跨平台去重 · 不含此博客仓库</p>
+  <noscript><p>日历需要 JavaScript。你也可以直接查看 <a href="https://github.com/wmy718">GitHub</a> 与 <a href="https://gitee.com/wzmilk">Gitee</a> 的公开提交记录。</p></noscript>
+</div>

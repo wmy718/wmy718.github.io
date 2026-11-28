@@ -1,0 +1,765 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-28T08:23:38.580Z",
+  "timezone": "Asia/Shanghai",
+  "sources": {
+    "github": {
+      "account": "wmy718",
+      "updatedAt": "2026-11-28T08:23:33.226Z",
+      "repositories": [
+        {
+          "name": "-",
+          "title": "-",
+          "description": "B21060507毕业设计",
+          "language": "",
+          "url": "https://github.com/wmy718/-",
+          "updatedAt": "2025-04-04T11:35:58Z",
+          "branch": "main",
+          "stars": 0
+        },
+        {
+          "name": "burn-ai-service",
+          "title": "burn-ai-service",
+          "description": "",
+          "language": "Java",
+          "url": "https://github.com/wmy718/burn-ai-service",
+          "updatedAt": "2026-10-12T08:29:21Z",
+          "branch": "main",
+          "stars": 0
+        }
+      ],
+      "commits": [
+        {
+          "sha": "fbdd18768af195991875067e2ad777939c297e37",
+          "date": "2026-10-12",
+          "platform": "github",
+          "repo": "burn-ai-service",
+          "message": "Hand off standalone AI service, test UI and minimal database setup",
+          "url": "https://github.com/wmy718/burn-ai-service/commit/fbdd18768af195991875067e2ad777939c297e37"
+        }
+      ],
+      "skippedAuthors": 0,
+      "scope": "公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外",
+      "stale": false,
+      "error": null
+    },
+    "gitee": {
+      "account": "wzmilk",
+      "updatedAt": "2026-11-28T08:23:38.580Z",
+      "repositories": [
+        {
+          "name": "study_code",
+          "title": "Study_Code",
+          "description": "我要旺仔",
+          "language": "",
+          "url": "https://gitee.com/wzmilk/study_code",
+          "updatedAt": "2026-11-26T16:15:45+08:00",
+          "branch": "master",
+          "stars": 0
+        }
+      ],
+      "commits": [
+        {
+          "sha": "c04d52c7148255ef8542a126f05dac79842fcfa7",
+          "date": "2026-11-26",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-26 16:15",
+          "url": "https://gitee.com/wzmilk/study_code/commit/c04d52c7148255ef8542a126f05dac79842fcfa7"
+        },
+        {
+          "sha": "cd0a8ce6a82aeaecbcbc5bf6c46f2531849dd731",
+          "date": "2026-11-25",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-25 11:36",
+          "url": "https://gitee.com/wzmilk/study_code/commit/cd0a8ce6a82aeaecbcbc5bf6c46f2531849dd731"
+        },
+        {
+          "sha": "8b61026bdbad19215d2677622c102d40dfbfdfe8",
+          "date": "2026-11-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-24 22:19",
+          "url": "https://gitee.com/wzmilk/study_code/commit/8b61026bdbad19215d2677622c102d40dfbfdfe8"
+        },
+        {
+          "sha": "4191c82cd1f619cfb30070341971fae87e82fa1c",
+          "date": "2026-11-22",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-22 17:51",
+          "url": "https://gitee.com/wzmilk/study_code/commit/4191c82cd1f619cfb30070341971fae87e82fa1c"
+        },
+        {
+          "sha": "d32acb7739dbb7103ccb564f716861ca91888670",
+          "date": "2026-11-18",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-18 14:33",
+          "url": "https://gitee.com/wzmilk/study_code/commit/d32acb7739dbb7103ccb564f716861ca91888670"
+        },
+        {
+          "sha": "27fffb5228f2e196ce77391ceaebaebdf1b714ab",
+          "date": "2026-11-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-17 22:01",
+          "url": "https://gitee.com/wzmilk/study_code/commit/27fffb5228f2e196ce77391ceaebaebdf1b714ab"
+        },
+        {
+          "sha": "45aa7f097b79eb7f3bc1c58d25e5a49d49bc3a07",
+          "date": "2026-11-16",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-16 11:46",
+          "url": "https://gitee.com/wzmilk/study_code/commit/45aa7f097b79eb7f3bc1c58d25e5a49d49bc3a07"
+        },
+        {
+          "sha": "f7adbb05fcba60a48cfd071a26f6efc5e377013a",
+          "date": "2026-11-15",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-15 18:36",
+          "url": "https://gitee.com/wzmilk/study_code/commit/f7adbb05fcba60a48cfd071a26f6efc5e377013a"
+        },
+        {
+          "sha": "34c295d6a0c85b12a66fb644ee2856b1d2fd3407",
+          "date": "2026-11-11",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-11 15:26",
+          "url": "https://gitee.com/wzmilk/study_code/commit/34c295d6a0c85b12a66fb644ee2856b1d2fd3407"
+        },
+        {
+          "sha": "aff670ab7b595f41e7f0b194505c19f131077e50",
+          "date": "2026-11-10",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-10 22:50",
+          "url": "https://gitee.com/wzmilk/study_code/commit/aff670ab7b595f41e7f0b194505c19f131077e50"
+        },
+        {
+          "sha": "26de95aae6cd9d90076f8b9fc1e5f00391dd8720",
+          "date": "2026-11-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-09 11:58",
+          "url": "https://gitee.com/wzmilk/study_code/commit/26de95aae6cd9d90076f8b9fc1e5f00391dd8720"
+        },
+        {
+          "sha": "789f27d073813ff17d177c4605691b69327d9fa2",
+          "date": "2026-11-08",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-08 15:00",
+          "url": "https://gitee.com/wzmilk/study_code/commit/789f27d073813ff17d177c4605691b69327d9fa2"
+        },
+        {
+          "sha": "2bee9fe5507d2e321e56f3f08d85d6c074d9c08b",
+          "date": "2026-11-05",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-05 20:13",
+          "url": "https://gitee.com/wzmilk/study_code/commit/2bee9fe5507d2e321e56f3f08d85d6c074d9c08b"
+        },
+        {
+          "sha": "fa03893b9d07456b5c621683437f0aaa336c4117",
+          "date": "2026-11-04",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-04 15:42",
+          "url": "https://gitee.com/wzmilk/study_code/commit/fa03893b9d07456b5c621683437f0aaa336c4117"
+        },
+        {
+          "sha": "bd028da85a72723928781de82d6f0e88b0bc3350",
+          "date": "2026-11-03",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-03 22:09",
+          "url": "https://gitee.com/wzmilk/study_code/commit/bd028da85a72723928781de82d6f0e88b0bc3350"
+        },
+        {
+          "sha": "83ec732ecac008a7a29b66974d304e680ce646b6",
+          "date": "2026-11-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-02 17:29",
+          "url": "https://gitee.com/wzmilk/study_code/commit/83ec732ecac008a7a29b66974d304e680ce646b6"
+        },
+        {
+          "sha": "5928c2aa3063fbaf2b5f576632f8e55eb879e0c4",
+          "date": "2026-10-29",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-10-29 23:49",
+          "url": "https://gitee.com/wzmilk/study_code/commit/5928c2aa3063fbaf2b5f576632f8e55eb879e0c4"
+        },
+        {
+          "sha": "d77a4c9df5978646564394a8b2268d36820b0105",
+          "date": "2026-10-28",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-10-28 14:45",
+          "url": "https://gitee.com/wzmilk/study_code/commit/d77a4c9df5978646564394a8b2268d36820b0105"
+        },
+        {
+          "sha": "38e707e284de7a768ff3ff212300e38120e54965",
+          "date": "2026-10-26",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-10-26 22:39",
+          "url": "https://gitee.com/wzmilk/study_code/commit/38e707e284de7a768ff3ff212300e38120e54965"
+        },
+        {
+          "sha": "889d3a82b1680fab578bf57a3d07e0a97c87c533",
+          "date": "2026-10-12",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-10-12 22:53",
+          "url": "https://gitee.com/wzmilk/study_code/commit/889d3a82b1680fab578bf57a3d07e0a97c87c533"
+        },
+        {
+          "sha": "848427626dd1641b4f2114d576a697cf81726144",
+          "date": "2026-10-05",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-10-05 21:35",
+          "url": "https://gitee.com/wzmilk/study_code/commit/848427626dd1641b4f2114d576a697cf81726144"
+        },
+        {
+          "sha": "47d5bf777c31add9faa8600846d8f5e667cc137f",
+          "date": "2023-08-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/47d5bf777c31add9faa8600846d8f5e667cc137f"
+        },
+        {
+          "sha": "3c650fe1f5a631f6e46d566e0c3d981caf59bd94",
+          "date": "2023-04-25",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "继续修改web开发",
+          "url": "https://gitee.com/wzmilk/study_code/commit/3c650fe1f5a631f6e46d566e0c3d981caf59bd94"
+        },
+        {
+          "sha": "faf17769671bc3effd15ddd304ea6a26ca38e4bf",
+          "date": "2023-04-25",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "删除文件 learning_logs",
+          "url": "https://gitee.com/wzmilk/study_code/commit/faf17769671bc3effd15ddd304ea6a26ca38e4bf"
+        },
+        {
+          "sha": "d313dc1051d8d29b02dc126d71762b5237b2a394",
+          "date": "2023-04-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/d313dc1051d8d29b02dc126d71762b5237b2a394"
+        },
+        {
+          "sha": "258f2e876a1db0aef4fd00a4e7cd3f1567c0243b",
+          "date": "2023-04-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/258f2e876a1db0aef4fd00a4e7cd3f1567c0243b"
+        },
+        {
+          "sha": "c512cee81e8c5654011e83a20974dd78494bbe24",
+          "date": "2023-04-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "删除文件 learning_logs",
+          "url": "https://gitee.com/wzmilk/study_code/commit/c512cee81e8c5654011e83a20974dd78494bbe24"
+        },
+        {
+          "sha": "cbc7470215d5f6921d0c95b27e669b76b4f615f6",
+          "date": "2023-04-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "删除文件 learning_log",
+          "url": "https://gitee.com/wzmilk/study_code/commit/cbc7470215d5f6921d0c95b27e669b76b4f615f6"
+        },
+        {
+          "sha": "04fea97fb16aa3c00d166ec37707cffb0d94ee71",
+          "date": "2023-04-23",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/04fea97fb16aa3c00d166ec37707cffb0d94ee71"
+        },
+        {
+          "sha": "2fe2ae227da11f45f7eb772d6f79773dfdb13d99",
+          "date": "2023-04-21",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/2fe2ae227da11f45f7eb772d6f79773dfdb13d99"
+        },
+        {
+          "sha": "2451656b49e96537c7a9f3acf259d5b2ea304207",
+          "date": "2023-04-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/2451656b49e96537c7a9f3acf259d5b2ea304207"
+        },
+        {
+          "sha": "0f522e7ec1b2c18ed206f928783e132ad373f255",
+          "date": "2023-04-16",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/0f522e7ec1b2c18ed206f928783e132ad373f255"
+        },
+        {
+          "sha": "b01b98fd2f603487a18865698c318af353aa1525",
+          "date": "2023-04-06",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/b01b98fd2f603487a18865698c318af353aa1525"
+        },
+        {
+          "sha": "22d0ecb7a743430714e601441372937d2932a0be",
+          "date": "2023-04-05",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/22d0ecb7a743430714e601441372937d2932a0be"
+        },
+        {
+          "sha": "59d57f459d0178de9cfb4e72e99fe4691bd7123e",
+          "date": "2023-04-04",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/59d57f459d0178de9cfb4e72e99fe4691bd7123e"
+        },
+        {
+          "sha": "51c5a9c9c38a3e7abd21a770cd6d09ee5092e086",
+          "date": "2023-04-01",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/51c5a9c9c38a3e7abd21a770cd6d09ee5092e086"
+        },
+        {
+          "sha": "89986acfe2e0c8caa27fa7e82c979cabccaa568c",
+          "date": "2023-03-31",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/89986acfe2e0c8caa27fa7e82c979cabccaa568c"
+        },
+        {
+          "sha": "4410d39b4095080dd7415c669762477b50999c78",
+          "date": "2023-03-21",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/4410d39b4095080dd7415c669762477b50999c78"
+        },
+        {
+          "sha": "48a0a4245d3cb86cecccbbef397ff160687b4945",
+          "date": "2023-03-19",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/48a0a4245d3cb86cecccbbef397ff160687b4945"
+        },
+        {
+          "sha": "3c31d0282cba27863d86ca1e18c8c984358e97c3",
+          "date": "2023-03-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/3c31d0282cba27863d86ca1e18c8c984358e97c3"
+        },
+        {
+          "sha": "679ddb2d12ab195419f573d407ab1fc0ad3a440d",
+          "date": "2023-03-16",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "master",
+          "url": "https://gitee.com/wzmilk/study_code/commit/679ddb2d12ab195419f573d407ab1fc0ad3a440d"
+        },
+        {
+          "sha": "6131179fea35c384ada03de0360404d58e7cdb15",
+          "date": "2023-02-26",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/6131179fea35c384ada03de0360404d58e7cdb15"
+        },
+        {
+          "sha": "76b8b0953ba398be57d483a5a6ea09ba95eb3d68",
+          "date": "2023-02-25",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/76b8b0953ba398be57d483a5a6ea09ba95eb3d68"
+        },
+        {
+          "sha": "5e2503578447d4252a15d1952817467e8ca8bb61",
+          "date": "2023-02-22",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/5e2503578447d4252a15d1952817467e8ca8bb61"
+        },
+        {
+          "sha": "9088b325986ae5dae966208b25b2c480601a221c",
+          "date": "2023-01-19",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/9088b325986ae5dae966208b25b2c480601a221c"
+        },
+        {
+          "sha": "e3ec8937e2ce6e38719924515de7eeaf300f1dd2",
+          "date": "2023-01-19",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/e3ec8937e2ce6e38719924515de7eeaf300f1dd2"
+        },
+        {
+          "sha": "4a52fbdb4627b4b153416d371b9abf5e6e8376ac",
+          "date": "2023-01-18",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/4a52fbdb4627b4b153416d371b9abf5e6e8376ac"
+        },
+        {
+          "sha": "e4b349b666539666baefaca5da6fce56d1fa904d",
+          "date": "2023-01-07",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/e4b349b666539666baefaca5da6fce56d1fa904d"
+        },
+        {
+          "sha": "172b59b689e7e5eaf3ef52ef915ee0cb12566d06",
+          "date": "2022-12-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/172b59b689e7e5eaf3ef52ef915ee0cb12566d06"
+        },
+        {
+          "sha": "f190e91f878abe0c19c93fc3714b63f54fd3ea04",
+          "date": "2022-12-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/f190e91f878abe0c19c93fc3714b63f54fd3ea04"
+        },
+        {
+          "sha": "98675d3faabe80221d62c9e825ed26915a725936",
+          "date": "2022-11-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/98675d3faabe80221d62c9e825ed26915a725936"
+        },
+        {
+          "sha": "edf0905d51886d6bc62152956cf92b16410de2de",
+          "date": "2022-11-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/edf0905d51886d6bc62152956cf92b16410de2de"
+        },
+        {
+          "sha": "a0f9dfe1df43f229ebb7e51aed3d28e0514bf54a",
+          "date": "2022-11-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/a0f9dfe1df43f229ebb7e51aed3d28e0514bf54a"
+        },
+        {
+          "sha": "cec5c7263109f81d32c2ff24bf6d5b28f0c121ec",
+          "date": "2022-11-12",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/cec5c7263109f81d32c2ff24bf6d5b28f0c121ec"
+        },
+        {
+          "sha": "0bebd46bbfb2fc73622a21d2bd77710743c145e0",
+          "date": "2022-11-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/0bebd46bbfb2fc73622a21d2bd77710743c145e0"
+        },
+        {
+          "sha": "c647e4059362d360f5c017c3c35ee315f104d3ad",
+          "date": "2022-11-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/c647e4059362d360f5c017c3c35ee315f104d3ad"
+        },
+        {
+          "sha": "9c70150683781aa97a0ac75307f863547f7f7a29",
+          "date": "2022-11-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/9c70150683781aa97a0ac75307f863547f7f7a29"
+        },
+        {
+          "sha": "91d33085a476a66413a88b767d185113a44cc727",
+          "date": "2022-11-08",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README.md.",
+          "url": "https://gitee.com/wzmilk/study_code/commit/91d33085a476a66413a88b767d185113a44cc727"
+        },
+        {
+          "sha": "ea0a833f51c831a1e93553d80bfca29a349d282d",
+          "date": "2022-10-25",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-25 22:42:52",
+          "url": "https://gitee.com/wzmilk/study_code/commit/ea0a833f51c831a1e93553d80bfca29a349d282d"
+        },
+        {
+          "sha": "5a052bf70125eff4e6deed852fbf775acf02fe45",
+          "date": "2022-10-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-24 22:37:01",
+          "url": "https://gitee.com/wzmilk/study_code/commit/5a052bf70125eff4e6deed852fbf775acf02fe45"
+        },
+        {
+          "sha": "e2e5f429e01786be7a170629730afde1ec2d6d86",
+          "date": "2022-10-24",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-24 22:04:37",
+          "url": "https://gitee.com/wzmilk/study_code/commit/e2e5f429e01786be7a170629730afde1ec2d6d86"
+        },
+        {
+          "sha": "a7f9c003c787723c26221d8bc7ff4c8007b2304e",
+          "date": "2022-10-20",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-20 00:23:15",
+          "url": "https://gitee.com/wzmilk/study_code/commit/a7f9c003c787723c26221d8bc7ff4c8007b2304e"
+        },
+        {
+          "sha": "53f9bcb2a10b53b4b33c36d1747986db13581680",
+          "date": "2022-10-19",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-19 23:58:46",
+          "url": "https://gitee.com/wzmilk/study_code/commit/53f9bcb2a10b53b4b33c36d1747986db13581680"
+        },
+        {
+          "sha": "5477443480c7b35690c99e70f1b40e398b9e8d3f",
+          "date": "2022-10-18",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-18 22:56:20",
+          "url": "https://gitee.com/wzmilk/study_code/commit/5477443480c7b35690c99e70f1b40e398b9e8d3f"
+        },
+        {
+          "sha": "d43e5e066f1e18a5b1a61281dc6b294309f08815",
+          "date": "2022-10-18",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-18 22:26:01",
+          "url": "https://gitee.com/wzmilk/study_code/commit/d43e5e066f1e18a5b1a61281dc6b294309f08815"
+        },
+        {
+          "sha": "8f7a2e402621b82c382cc84b948611e72a4cf671",
+          "date": "2022-10-17",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-17 23:33:31",
+          "url": "https://gitee.com/wzmilk/study_code/commit/8f7a2e402621b82c382cc84b948611e72a4cf671"
+        },
+        {
+          "sha": "387052fe4444ae04fa516a964d31a21ff9091a1d",
+          "date": "2022-10-16",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-16 22:39:49",
+          "url": "https://gitee.com/wzmilk/study_code/commit/387052fe4444ae04fa516a964d31a21ff9091a1d"
+        },
+        {
+          "sha": "156a375561ca5c0b2ea97fa79249f9ea91401b00",
+          "date": "2022-10-13",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-13 23:44:05",
+          "url": "https://gitee.com/wzmilk/study_code/commit/156a375561ca5c0b2ea97fa79249f9ea91401b00"
+        },
+        {
+          "sha": "f3d5bf7abf392de5f9992a209d44e0c126a872f2",
+          "date": "2022-10-12",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-12 23:33:15",
+          "url": "https://gitee.com/wzmilk/study_code/commit/f3d5bf7abf392de5f9992a209d44e0c126a872f2"
+        },
+        {
+          "sha": "afe0909a5945b7c2f24ec51ede31ab66b4b5108a",
+          "date": "2022-10-12",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-12 21:59:44",
+          "url": "https://gitee.com/wzmilk/study_code/commit/afe0909a5945b7c2f24ec51ede31ab66b4b5108a"
+        },
+        {
+          "sha": "7754a130d8e0e02079e2c8e9c4952b4ea56ba8a3",
+          "date": "2022-10-12",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-12 00:16:44",
+          "url": "https://gitee.com/wzmilk/study_code/commit/7754a130d8e0e02079e2c8e9c4952b4ea56ba8a3"
+        },
+        {
+          "sha": "bb214ca43080bef73c766858c3e6bf8178fb0a58",
+          "date": "2022-10-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-09 21:55:36",
+          "url": "https://gitee.com/wzmilk/study_code/commit/bb214ca43080bef73c766858c3e6bf8178fb0a58"
+        },
+        {
+          "sha": "bee9029fa8016b615920cf42d3cd8afd2ee2240e",
+          "date": "2022-10-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-09 21:41:46",
+          "url": "https://gitee.com/wzmilk/study_code/commit/bee9029fa8016b615920cf42d3cd8afd2ee2240e"
+        },
+        {
+          "sha": "d02d4dd3a629a6fb004cf82c7270a9b8e630864f",
+          "date": "2022-10-09",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-10-09 20:12:59",
+          "url": "https://gitee.com/wzmilk/study_code/commit/d02d4dd3a629a6fb004cf82c7270a9b8e630864f"
+        },
+        {
+          "sha": "34dc5121b59612ea91a9610fda77573f289248cd",
+          "date": "2022-09-07",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-07 23:25:37",
+          "url": "https://gitee.com/wzmilk/study_code/commit/34dc5121b59612ea91a9610fda77573f289248cd"
+        },
+        {
+          "sha": "8d85ceff3bbba0803d82fb0b91f814d5ccedf8cb",
+          "date": "2022-09-06",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-06 23:51:51",
+          "url": "https://gitee.com/wzmilk/study_code/commit/8d85ceff3bbba0803d82fb0b91f814d5ccedf8cb"
+        },
+        {
+          "sha": "c6ee31d2fa52c36d055bbb33c447ae6880901c03",
+          "date": "2022-09-05",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-05 23:42:57",
+          "url": "https://gitee.com/wzmilk/study_code/commit/c6ee31d2fa52c36d055bbb33c447ae6880901c03"
+        },
+        {
+          "sha": "62dd5e110018ab01d53b79afc21dfac8ff9d05b0",
+          "date": "2022-09-04",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "git add --all",
+          "url": "https://gitee.com/wzmilk/study_code/commit/62dd5e110018ab01d53b79afc21dfac8ff9d05b0"
+        },
+        {
+          "sha": "3bd0d825e4a2c49c5995a93b38f9699f065ed924",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-02 23:31:02",
+          "url": "https://gitee.com/wzmilk/study_code/commit/3bd0d825e4a2c49c5995a93b38f9699f065ed924"
+        },
+        {
+          "sha": "7b5cfac5dbf1fc643e6d8851253def3ddf84d4b1",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-02 23:27:36",
+          "url": "https://gitee.com/wzmilk/study_code/commit/7b5cfac5dbf1fc643e6d8851253def3ddf84d4b1"
+        },
+        {
+          "sha": "3181ee37d02041ca6bf8c9cbf864fa634f2e62de",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-02 23:25:52",
+          "url": "https://gitee.com/wzmilk/study_code/commit/3181ee37d02041ca6bf8c9cbf864fa634f2e62de"
+        },
+        {
+          "sha": "908676b706c29898c5480af149b818aabb535222",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Code updated: 22-09-02 23:07:56",
+          "url": "https://gitee.com/wzmilk/study_code/commit/908676b706c29898c5480af149b818aabb535222"
+        },
+        {
+          "sha": "c15078571b5867e46af723d5ab2dedc00fe5004c",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "123",
+          "url": "https://gitee.com/wzmilk/study_code/commit/c15078571b5867e46af723d5ab2dedc00fe5004c"
+        },
+        {
+          "sha": "67642d0102d521f1d32eaa4c7943e704ea9fbcab",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "init commit",
+          "url": "https://gitee.com/wzmilk/study_code/commit/67642d0102d521f1d32eaa4c7943e704ea9fbcab"
+        },
+        {
+          "sha": "0b23cb29e8a75e3e53fea0d32c98030dbed69b98",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update gitignore",
+          "url": "https://gitee.com/wzmilk/study_code/commit/0b23cb29e8a75e3e53fea0d32c98030dbed69b98"
+        },
+        {
+          "sha": "ef8bad0b460f69cc59d185019647ca7d6ab124d2",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update .gitignore",
+          "url": "https://gitee.com/wzmilk/study_code/commit/ef8bad0b460f69cc59d185019647ca7d6ab124d2"
+        },
+        {
+          "sha": "aa82fcff4ec8b155b197750629c976e62ae346f8",
+          "date": "2022-09-02",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "update README",
+          "url": "https://gitee.com/wzmilk/study_code/commit/aa82fcff4ec8b155b197750629c976e62ae346f8"
+        }
+      ],
+      "skippedAuthors": 0,
+      "scope": "公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外",
+      "stale": false,
+      "error": null
+    }
+  }
+}

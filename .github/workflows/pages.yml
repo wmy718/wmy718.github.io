@@ -1,0 +1,63 @@
+name: 发布博客
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            source/data/activity.json
+            source/_data/activity.json
+          key: activity-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: activity-${{ runner.os }}-
+      - name: 验证统计逻辑
+        run: npm test
+      - name: 同步公开仓库及默认分支历史
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            source/data/activity.json
+            source/_data/activity.json
+          key: activity-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: npm run build
+      - run: npm run check
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <link rel="icon" type="image/svg+xml" href="<%- url_for('/favicon.svg') %>">
+  <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="<%- url_for('/') %>" aria-label="Minyu 技术手记首页"><span class="brand-mark">m<span>.</span></span><span class="brand-text">MINYU<span>技术手记</span></span></a>
+    <nav aria-label="主导航">
+      <% for (const [url, label] of [['/','首页'],['/archives/','手记'],['/projects/','项目'],['/algorithms/','算法'],['/about/','关于']]) { %>
+      <a href="<%- url_for(url) %>" <%- (url === '/' ? is_home() : page.path.startsWith(url.slice(1))) ? 'aria-current="page"' : '' %>><%= label %></a>
+      <% } %>
+    </nav>
+    <button type="button" class="search-trigger" id="search-open" aria-label="搜索文章"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
+  </header>
+  <main id="main" class="wrap"><%- body %></main>
+  <footer class="site-footer wrap">
+    <div><a class="footer-name" href="<%- url_for('/') %>">Minyu<span> / </span>技术手记</a><p>把遇到的问题，变成留下的答案。</p></div>
+    <div class="footer-links"><a href="https://github.com/wmy718" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://gitee.com/wzmilk" target="_blank" rel="noopener noreferrer">Gitee ↗</a><a href="<%- url_for('/about/') %>">关于这里</a><small>© <%= new Date().getFullYear() %> Minyu · Built with Hexo</small></div>
+  </footer>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="search-head"><h2 id="search-title">在手记里找一找</h2><button class="text-button" id="search-close" type="button" aria-label="关闭搜索">关闭 ×</button></div>
+    <label for="search-input" class="sr-only">搜索标题或文章内容</label><input id="search-input" type="search" placeholder="输入关键词，例如 Git、项目、算法" autocomplete="off">
+    <p class="search-hint" id="search-status" aria-live="polite">输入关键词开始搜索。</p><div id="search-results"></div>
+  </dialog>
+  <script type="module" src="<%- url_for('/js/main.mjs') %>"></script>
+</body>
+</html>
