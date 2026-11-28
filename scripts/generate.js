@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+hexo.extend.helper.register('recent_commits', require('../tools/recent-commits.cjs'));
 hexo.extend.generator.register('notebook-data', function (locals) {
   return [
     { path: 'js/activity-core.mjs', data: fs.readFileSync(path.join(hexo.base_dir, 'tools/activity.mjs'), 'utf8') },

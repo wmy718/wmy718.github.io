@@ -9,7 +9,7 @@ export function normalizeCommit(item, platform, account, repo, emails = []) {
   if (!item.sha || !author?.date) return null;
   const owned = item.author?.login?.toLowerCase() === account.toLowerCase() || emails.some(email => email.toLowerCase() === author.email?.toLowerCase());
   if (!owned) return null;
-  return { sha: item.sha, date: shanghaiDate(author.date), platform, repo, message: (item.commit.message || '').split('\n')[0], url: `https://${platform === 'github' ? 'github.com' : 'gitee.com'}/${account}/${repo}/commit/${item.sha}` };
+  return { sha: item.sha, date: shanghaiDate(author.date), timestamp: new Date(item.commit.committer?.date || author.date).toISOString(), platform, repo, message: (item.commit.message || '').split('\n')[0], url: `https://${platform === 'github' ? 'github.com' : 'gitee.com'}/${account}/${repo}/commit/${item.sha}` };
 }
 
 export function summarize(entries, year, platform = 'all') {

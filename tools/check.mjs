@@ -29,6 +29,9 @@ for (const file of (await walk(root)).filter(name => name.endsWith('.html'))) {
   }
 }
 const data = JSON.parse(await readFile(path.join(root, 'data/activity.json'), 'utf8'));
+const home = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.ok(home.includes('id="commits-title">最近提交'), '首页应包含最近提交');
+assert.ok(home.includes('id="notes-title">最近的手记'), '首页应保留最近的手记');
 assert.equal(data.timezone, 'Asia/Shanghai');
 assert.ok(data.sources.github && data.sources.gitee);
 assert.ok(!JSON.stringify(data).includes('ghp_'));
