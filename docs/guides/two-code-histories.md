@@ -27,7 +27,7 @@ description: 一张联合日历，两份真实记录；代码仍然留在你习�
 
 ## 数据多久更新
 
-GitHub Actions 在博客源码推送后同步，也计划每 6 小时运行一次。GitHub 定时任务可能延迟，页面会分别显示 GitHub 和 Gitee 最近的成功同步时间。
+GitHub Actions 在博客源码推送后同步，也计划每 15 分钟运行一次。GitHub 定时任务可能延迟，页面会分别显示 GitHub 和 Gitee 最近的成功同步时间。
 
 想主动刷新，可以到博客仓库的 **Actions → 发布博客 → Run workflow** 手动运行。无需为更新统计单独写一个空 commit。
 
