@@ -33,7 +33,7 @@ jobs:
       - name: 验证统计逻辑
         run: npm test
       - name: 同步公开仓库及默认分支历史
-        run: npm run sync
+        run: npm run sync && node tools/leetcode.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/cache/save@v4

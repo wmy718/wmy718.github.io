@@ -19,9 +19,11 @@ hexo.extend.helper.register('asset_url', function(file) {
   }
   return this.url_for(file)+'?v='+hash.digest('hex').slice(0,12);
 });
+hexo.extend.filter.register('before_generate', function(){ const data=hexo.locals.get('data'); if(data.activity){data.activity.sources.blog={commits:data.releases||[]};} });
 hexo.extend.filter.register('before_generate',require('../tools/register-helpers.cjs').bind(null,hexo));
 hexo.extend.generator.register('notebook-data', function (locals) {
   return [
+    { path: 'data/activity.json', data: JSON.stringify({...locals.data.activity,sources:{...locals.data.activity.sources,blog:{commits:locals.data.releases||[]}}}) },
     { path: 'data/build.json', data: JSON.stringify({commit: process.env.GITHUB_SHA || 'local', builtAt: new Date().toISOString()}) },
     ...(locals.posts.length ? [] : [{ path:'index.html', layout:'index', data:{__index:true} }]),
     { path: 'js/activity-core.mjs', data: fs.readFileSync(path.join(hexo.base_dir, 'tools/activity.mjs'), 'utf8') },

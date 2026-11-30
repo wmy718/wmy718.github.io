@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "checkedAt": "2026-11-28T11:42:48.741Z",
+  "checkedAt": "2026-11-30T03:17:43.881Z",
   "timezone": "Asia/Shanghai",
   "sources": {
     "github": {
       "account": "wmy718",
       "authorName": "Minyu",
       "avatar": "https://avatars.githubusercontent.com/u/203684646?v=4",
-      "updatedAt": "2026-11-28T11:42:42.153Z",
+      "updatedAt": "2026-11-30T03:17:36.750Z",
       "repositories": [
         {
           "name": "-",
@@ -56,7 +56,7 @@
       "account": "wzmilk",
       "authorName": "旺仔牛奶",
       "avatar": "https://foruda.gitee.com/avatar/1677211284024314320/10486093_wzmilk_1645804178.png",
-      "updatedAt": "2026-11-28T11:42:48.741Z",
+      "updatedAt": "2026-11-30T03:17:43.881Z",
       "repositories": [
         {
           "name": "study_code",
@@ -64,7 +64,7 @@
           "description": "我要旺仔",
           "language": "",
           "url": "https://gitee.com/wzmilk/study_code",
-          "updatedAt": "2026-11-26T16:15:45+08:00",
+          "updatedAt": "2026-11-29T17:22:03+08:00",
           "branch": "master",
           "stars": 0,
           "readmeHtml": "",
@@ -73,6 +73,15 @@
         }
       ],
       "commits": [
+        {
+          "sha": "fa3884324914ff12e7291cad0040c56d36816a87",
+          "date": "2026-11-29",
+          "timestamp": "2026-11-29T09:21:59.000Z",
+          "platform": "gitee",
+          "repo": "study_code",
+          "message": "Daily study update 2026-11-29 17:21",
+          "url": "https://gitee.com/wzmilk/study_code/commit/fa3884324914ff12e7291cad0040c56d36816a87"
+        },
         {
           "sha": "c04d52c7148255ef8542a126f05dac79842fcfa7",
           "date": "2026-11-26",

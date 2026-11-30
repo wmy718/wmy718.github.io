@@ -1,3 +1,6 @@
+<% const customPage=site.data.pages?.["home"]; %>
+<% if(customPage?.css) { %><style><%- customPage.css.replace(/<\/style/gi,'<\\/style') %></style><% } %>
+<% if(customPage?.html) { %><%- customPage.html %><% } else { %>
 <% const activity = site.data.activity || { sources: {} }; const gh = activity.sources.github || {}; const gt = activity.sources.gitee || {}; const recent = recent_commits(activity); const latest = recent[0]; %>
 <section class="hero">
   <div class="hero-copy">
@@ -21,7 +24,7 @@
   <%- partial('_partial/activity') %>
 </section>
 <section class="recent-commits-section" aria-labelledby="commits-title">
-  <div class="section-heading"><div><span class="section-number">02 / CODE UPDATES</span><h2 id="commits-title"><%- editorial_lines('commits_title') %></h2></div><span class="section-link">GitHub + Gitee · 最近 6 条</span></div>
+  <div class="section-heading"><div><span class="section-number">02 / CODE UPDATES</span><h2 id="commits-title"><%- editorial_lines('commits_title') %></h2></div><span class="section-link">项目 · 算法 · 博客发布 · 最近 6 条</span></div>
   <%- partial('_partial/timeline',{groups:commit_timeline(recent,activity)}) %>
   <% if(Object.values(activity.sources).some(source=>source.stale)) { %><p class="recent-commit-status">部分平台暂未更新，当前显示最近一次同步记录。</p><% } %>
 </section>
@@ -34,3 +37,5 @@
   </section>
   <aside class="sidebar-note"><span class="section-number">ON MY DESK</span><h2><%- editorial_lines('sidebar_title') %></h2><p><%- editorial_lines('sidebar_description') %></p><div class="desk-divider"></div><a href="https://github.com/wmy718/burn-ai-service" target="_blank" rel="noopener noreferrer"><span class="tiny-label">GITHUB / PROJECT</span><strong>burn-ai-service <span>↗</span></strong></a><a href="https://gitee.com/wzmilk/study_code" target="_blank" rel="noopener noreferrer"><span class="tiny-label">GITEE / ALGORITHM</span><strong>Study_Code <span>↗</span></strong></a></aside>
 </div>
+
+<% } %>

@@ -43,7 +43,7 @@ async function setupActivity() {
     if (!items.length) list.append(element('li', '这一天没有统计范围内的代码提交。'));
     for (const item of items) {
       const li = element('li');
-      li.append(element('span', item.platform === 'github' ? 'GITHUB' : 'GITEE'));
+      li.append(element('span', item.platform === 'blog' ? '博客发布' : item.platform === 'github' ? 'GitHub' : 'Gitee'));
       const link = element('a', `${item.message} ↗`);
       link.href = item.url;
       link.target = '_blank';
@@ -176,14 +176,13 @@ function setupSearch() {
   });
 }
 
-$('.archive-filters')?.addEventListener('click',event=>{
-  const button=event.target.closest('[data-category]');
-  if(!button) return;
-  $$('[data-category]').forEach(node => node.setAttribute('aria-pressed', String(node === button)));
-  $$('[data-note-category]').forEach(note => { note.hidden = button.dataset.category !== 'all' && note.dataset.noteCategory !== button.dataset.category; });
-  const empty=$('#column-empty');
-  if(empty) empty.hidden=$$('[data-note-category]').some(note=>!note.hidden);
-});
+const noteRows=$$('[data-note-category]');
+if($('.archive-filters')){
+ let category='all',page=1;
+ const nav=element('nav',undefined,'note-pagination');nav.setAttribute('aria-label','笔记分页');$('.archive-list').after(nav);
+ function renderNotes(){const rows=noteRows.filter(n=>category==='all'||n.dataset.noteCategory===category);const total=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,total);noteRows.forEach(n=>n.hidden=true);rows.slice((page-1)*10,page*10).forEach(n=>n.hidden=false);$('#column-empty').hidden=rows.length>0;nav.replaceChildren();for(let i=1;i<=total;i++){const b=element('button',String(i));b.type='button';b.setAttribute('aria-current',i===page?'page':'false');b.onclick=()=>{page=i;renderNotes()};nav.append(b)}}
+ $('.archive-filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;page=1;$$('[data-category]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));renderNotes()});renderNotes();
+}
 
 $$('.prose pre').forEach(pre => {
   const code = $('code', pre);
