@@ -7,7 +7,7 @@
     <div class="eyebrow"><span class="green-dot"></span> MINYU'S DIGITAL NOTEBOOK <span class="edition">个人技术手记 / 001</span></div>
     <h1><%- editorial_lines('hero_before') %><span class="hand-underline"><%= editorial('hero_emphasis') %></span><%= editorial('hero_after') %></h1>
     <p class="hero-description"><%- editorial_lines('hero_description') %></p>
-    <div class="hero-links"><a class="primary-link" href="<%- url_for('/archives/') %>">翻开我的手记 <span>↗</span></a><a class="quiet-link" href="<%- url_for('/projects/') %>">看看我在做什么 <span>→</span></a></div>
+    <div class="hero-links"><a class="primary-link" href="<%- url_for('/archives/') %>">翻开我的手记 <span>↗</span></a><a class="quiet-link" href="<%- url_for(latest_destination(latest,site.posts.sort('date',-1).map(p=>({category:p.categories.length?p.categories.first().name:'手记'})))) %>">看看我在做什么 <span>→</span></a></div>
   </div>
   <aside class="code-map" aria-label="我的 GitHub 和 Gitee 代码仓库">
     <div class="map-heading"><span>FIELD NOTES</span><span>代码有迹可循</span></div>

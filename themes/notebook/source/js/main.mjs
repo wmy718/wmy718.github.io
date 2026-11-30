@@ -178,7 +178,9 @@ function setupSearch() {
 
 const noteRows=$$('[data-note-category]');
 if($('.archive-filters')){
- let category='all',page=1;
+ let category=new URLSearchParams(location.search).get('category')||'all',page=1;
+ if(!$('[data-category]').some(n=>n.dataset.category===category))category='all';
+ $('[data-category]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.category===category)));
  const nav=element('nav',undefined,'note-pagination');nav.setAttribute('aria-label','笔记分页');$('.archive-list').after(nav);
  function renderNotes(){const rows=noteRows.filter(n=>category==='all'||n.dataset.noteCategory===category);const total=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,total);noteRows.forEach(n=>n.hidden=true);rows.slice((page-1)*10,page*10).forEach(n=>n.hidden=false);$('#column-empty').hidden=rows.length>0;nav.replaceChildren();for(let i=1;i<=total;i++){const b=element('button',String(i));b.type='button';b.setAttribute('aria-current',i===page?'page':'false');b.onclick=()=>{page=i;renderNotes()};nav.append(b)}}
  $('.archive-filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;page=1;$$('[data-category]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));renderNotes()});renderNotes();
@@ -200,3 +202,6 @@ $$('.prose pre').forEach(pre => {
 
 setupSearch();
 setupActivity();
+
+const selectedProject=new URLSearchParams(location.search).get('repo');
+if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===selectedProject);if(row){const readme=$('details',row);if(readme)readme.open=true;row.scrollIntoView({block:'start'});}}

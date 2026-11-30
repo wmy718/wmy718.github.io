@@ -10,6 +10,9 @@ hexo.extend.helper.register('editorial', function(key) {
 hexo.extend.helper.register('editorial_lines', function(key) {
   return escapeEditorial(this.editorial(key)).replace(/\r\n?|\n/g, '<br>');
 });
+const navigation=require('../tools/navigation.cjs');
+hexo.extend.helper.register('latest_destination',navigation.latestDestination);
+hexo.extend.helper.register('sort_projects',navigation.sortProjects);
 hexo.extend.helper.register('recent_commits', require('../tools/recent-commits.cjs'));
 hexo.extend.helper.register('asset_url', function(file) {
   const bytes = fs.readFileSync(path.join(hexo.base_dir, 'themes/notebook/source',file.replace(/^\//,'')));
