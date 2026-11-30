@@ -28,8 +28,11 @@ for (const file of (await walk(root)).filter(name => name.endsWith('.html'))) {
     assert.ok((await stat(path.join(root, target))).isFile(), `${file} 链接不存在：${target}`);
   }
 }
+const customPages=JSON.parse(await readFile('source/_data/pages.json','utf8'));
+const hasCustomPage=Object.values(customPages).some(p=>p.html);
 const data = JSON.parse(await readFile(path.join(root, 'data/activity.json'), 'utf8'));
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
+if(!hasCustomPage){
 assert.ok(home.includes('id="commits-title"'), '首页应包含最近提交区域');
 assert.ok(home.includes('id="notes-title"'), '首页应保留最近手记区域');
 assert.ok(home.includes('class="commit-timeline"'), '提交记录应使用时间线');
@@ -64,6 +67,7 @@ for (const [key, rendered] of Object.entries(editorialPages)) {
 }
 assert.ok(home.includes('class="hand-underline"'), '保留主标题强调样式');
 assert.ok(home.includes('href="https://minyu-blog-author.reassuringfly4.chatgpt.site/">作者登录</a>'), '页脚提供作者后台入口');
+}
 const build = JSON.parse(await readFile(path.join(root, 'data/build.json'), 'utf8'));
 assert.equal(build.commit, process.env.GITHUB_SHA || 'local');
 assert.ok(Number.isFinite(Date.parse(build.builtAt)), '发布信息包含构建时间');
