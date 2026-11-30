@@ -67,20 +67,7 @@ async function collect(platform) {
     }
     repositories.push({ name, title: repo.name, description: repo.description || '', language: repo.language || '', url: `https://${platform === 'github' ? 'github.com' : 'gitee.com'}/${account}/${name}`, updatedAt: repo.pushed_at || repo.updated_at, branch: repo.default_branch, stars: repo.stargazers_count || 0, readmeHtml, readmeStatus, readmeUrl });
   }
-  let latestCode=previous.sources[platform]?.latestCode || null;
-  if(platform==='gitee'&&commits.length){
-    const latest=commits.slice().sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp))[0];
-    try{
-      const detail=await request(platform,'/repos/'+account+'/'+latest.repo+'/commits/'+latest.sha);
-      const files=[];
-      for(const file of (detail.files||[]).filter(f=>/\.(java|py|cpp|c|h|js|ts|go|rs|kt|cs)$/i.test(f.filename)).slice(0,10)){
-        const path=file.filename;
-        try{const blob=await request(platform,'/repos/'+account+'/'+latest.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+latest.sha);if(blob.encoding==='base64'&&blob.size<200000)files.push({path,content:Buffer.from(blob.content,'base64').toString('utf8')});}catch{}
-      }
-      latestCode={sha:latest.sha,url:latest.url,message:latest.message,files};
-    }catch{}
-  }
-  return { latestCode, account, authorName:profile.name || account, avatar:profile.avatar_url || '', updatedAt: new Date().toISOString(), repositories, commits, skippedAuthors, scope: '公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外' };
+  return { account, authorName:profile.name || account, avatar:profile.avatar_url || '', updatedAt: new Date().toISOString(), repositories, commits, skippedAuthors, scope: '公开自有非 Fork 仓库的默认分支完整提交历史；博客仓库除外' };
 }
 
 const sources = {};
