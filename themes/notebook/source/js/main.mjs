@@ -1,3 +1,4 @@
+let activityRequest;
 const { summarize, shanghaiDate } = await import('./activity-core.mjs'+new URL(import.meta.url).search);
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -15,7 +16,7 @@ async function setupActivity() {
   const status = $('#activity-status');
   let data;
   try {
-    const response = await fetch('/data/activity.json');
+    const response = await loadActivity();
     if (!response.ok) throw new Error('数据不可用');
     data = await response.json();
   } catch {
@@ -205,3 +206,28 @@ setupActivity();
 
 const selectedProject=new URLSearchParams(location.search).get('repo');
 if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===selectedProject);if(row){const readme=$('details',row);if(readme)readme.open=true;row.scrollIntoView({block:'start'});}}
+
+
+function loadActivity(){
+ return activityRequest ||= fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error('live');return r}).catch(()=>fetch('/data/activity.json')).then(async r=>{const data=await r.json();return {ok:r.ok,json:async()=>structuredClone(data)}});
+}
+async function refreshTimelines(){
+ try{
+  const response=await loadActivity(),data=await response.json();
+  for(const timeline of $$('.commit-timeline')){
+   const home=!!timeline.closest('.recent-commits-section');
+   const algorithm=location.pathname.startsWith('/algorithms');
+   const entries=Object.entries(data.sources).filter(([key])=>home||key===(algorithm?'gitee':'github')).flatMap(([,v])=>v.commits||[]).sort((a,b)=>Date.parse(b.timestamp||b.date)-Date.parse(a.timestamp||a.date));
+   const seen=new Set();const selected=entries.filter(e=>{if(seen.has(e.sha))return false;seen.add(e.sha);return true}).slice(0,home?6:3);
+   if(!selected.length)continue;timeline.replaceChildren();const days=new Map();
+   for(const c of selected){const day=c.timestamp?shanghaiDate(c.timestamp):c.date;if(!days.has(day)){const li=element('li',undefined,'timeline-day');const heading=element('h3',day,'timeline-date'),rows=element('div',undefined,'timeline-entries');li.append(heading,rows);timeline.append(li);days.set(day,rows)}
+    const source=data.sources[c.platform]||{},repo=source.repositories?.find(r=>r.name===c.repo);const article=element('article',undefined,'timeline-entry');const action=element('div',undefined,'timeline-action');action.append(element('span',c.platform==='blog'?'发布博客更新':'↑ 提交到 '+(source.account||'')+'/'+c.repo+(repo?.branch?' 的 '+repo.branch+' 分支':'')),element('span',c.platform==='blog'?'博客发布':c.platform==='github'?'GitHub':'Gitee','timeline-platform'));
+    const row=element('div',undefined,'timeline-commit');if(source.avatar){const avatar=element('img',undefined,'commit-avatar');avatar.src=source.avatar;avatar.alt='作者头像';avatar.width=24;avatar.height=24;row.append(avatar)}
+    if(c.platform!=='blog'){const sha=element('a',c.sha.slice(0,7),'commit-sha');sha.href=c.url;sha.target='_blank';sha.rel='noopener noreferrer';row.append(sha)}
+    const message=element('a',c.message,'commit-message');message.href=c.url;message.target='_blank';message.rel='noopener noreferrer';row.append(message,element('time',new Date(c.timestamp||c.date).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit'}),'commit-clock'));article.append(action,row);days.get(day).append(article);
+   }
+  }
+  const latest=Object.values(data.sources).flatMap(s=>s.commits||[]).sort((a,b)=>Date.parse(b.timestamp||b.date)-Date.parse(a.timestamp||a.date))[0];
+  const hero=$('.hero-links .quiet-link');if(hero&&latest&&latest.platform!=='blog')hero.href=latest.platform==='gitee'?'/algorithms/':'/projects/?repo='+encodeURIComponent(latest.repo)+'#project-'+encodeURIComponent(latest.repo);
+ }catch{}
+}
