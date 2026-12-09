@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "sha": "blog-df0daf8ff194526c948a0bfd25bfcb70702c911a02320594dd154d49eaebd9e1",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-09",
+    "timestamp": "2026-12-09T11:33:47.278Z",
+    "message": "发布笔记：前缀和的下标怎么对应？把它画在数组的格子缝里",
+    "url": "https://wmy718.github.io/"
+  }
+]
