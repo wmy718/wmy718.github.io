@@ -209,7 +209,20 @@ if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===s
 
 
 function loadActivity(){
- return activityRequest ||= fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(30000)}).then(r=>{if(!r.ok)throw Error('live');return r}).catch(()=>fetch('/data/activity.json')).then(async r=>{const data=await r.json();return {ok:r.ok,json:async()=>structuredClone(data)}});
+ const read=async response=>{if(!response.ok)throw Error('activity');return response.json();};
+ const snapshot=()=>fetch('/data/activity.json',{cache:'no-cache'}).then(read);
+ const live=()=>fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(30000)}).then(read);
+ return activityRequest ||= Promise.allSettled([snapshot(),live()]).then(([saved,fresh])=>{
+  if(saved.status!=='fulfilled'&&fresh.status!=='fulfilled')throw Error('activity');
+  const data=saved.value||fresh.value;
+  if(fresh.value&&saved.value){
+   for(const key of ['github','gitee']){
+    const latest=fresh.value.sources[key],baseline=saved.value.sources[key];
+    if(latest?.account===baseline?.account && (!latest?.stale || baseline?.stale)) data.sources[key]=latest;
+   }
+  }
+  return {ok:true,json:async()=>structuredClone(data)};
+ });
 }
 async function refreshTimelines(){
  try{

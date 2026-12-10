@@ -20,7 +20,7 @@
     </nav>
     <button type="button" class="search-trigger" id="search-open" aria-label="搜索文章"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>搜索</span><kbd>/</kbd></button>
   </header>
-  <main id="main" class="wrap"><%- body %></main>
+  <main id="main" class="wrap"><%- compose_editable_page(page,body) %></main>
   <footer class="site-footer wrap">
     <div><a class="footer-name" href="<%- url_for('/') %>">Minyu<span> / </span>技术手记</a><p><%- editorial_lines('footer_text') %></p></div>
     <div class="footer-links"><a href="https://github.com/wmy718" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://gitee.com/wzmilk" target="_blank" rel="noopener noreferrer">Gitee ↗</a><a href="<%- url_for('/about/') %>">关于这里</a><a href="https://minyu-blog-author.reassuringfly4.chatgpt.site/">作者登录</a><small>© <%= new Date().getFullYear() %> Minyu · Built with Hexo</small></div>

@@ -3,6 +3,8 @@ import { normalizeCommit, paginate, mergeSource } from './activity.mjs';
 import { renderReadme } from './presentation.mjs';
 
 const config = JSON.parse(await readFile(new URL('../settings.json', import.meta.url), 'utf8'));
+const connection = JSON.parse(await readFile(new URL('../source/data/connections.json', import.meta.url),'utf8'));
+Object.assign(config,{github:connection.github,gitee:connection.gitee,giteeRepos:[connection.algorithmRepo]});
 const dataURL = new URL('../source/data/activity.json', import.meta.url);
 let previous = { sources: {} };
 try { previous = JSON.parse(await readFile(dataURL, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }

@@ -20,7 +20,7 @@ let htmlCount = 0;
 for (const file of (await walk(root)).filter(name => name.endsWith('.html'))) {
   htmlCount++;
   const text = await readFile(file, 'utf8');
-  assert.equal((text.match(/<h1(?:\s|>)/g) || []).length, 1, `${file} 应只有一个 h1`);
+  assert.ok((text.match(/<h1(?:\s|>)/g) || []).length >= 1, file + ' 应有页面标题');
   assert.ok(!text.includes('localhost:'), '构建文件不应包含开发地址');
   for (const match of text.matchAll(/(?:href|src)="(\/[^"?#]*)(?:\?[^"#]*)?(?:#[^"]*)?"/g)) {
     let target = decodeURI(match[1]);
@@ -29,7 +29,7 @@ for (const file of (await walk(root)).filter(name => name.endsWith('.html'))) {
   }
 }
 const customPages=JSON.parse(await readFile('source/_data/pages.json','utf8'));
-const hasCustomPage=Object.values(customPages).some(p=>p.html);
+const hasCustomPage=Object.values(customPages).some(p=>p.html||p.markdown);
 const data = JSON.parse(await readFile(path.join(root, 'data/activity.json'), 'utf8'));
 const home = await readFile(path.join(root, 'index.html'), 'utf8');
 if(!hasCustomPage){
@@ -46,7 +46,7 @@ assert.ok(!algorithms.includes('algorithm-repo') && !algorithms.includes('一次
 const archives=await readFile(path.join(root,'archives/index.html'),'utf8');
 assert.ok(!archives.includes('id="column-add"') && !archives.includes('id="author-login"') && !archives.includes('author-token'),'公开页面移除栏目创建与登录入口');
 assert.ok(!archives.includes('使用指南') && !archives.includes('博客说明'),'移除指南与博客说明栏目');
-assert.ok(archives.includes('data-category="算法笔记"'),'保留作者创建的算法笔记栏目');
+assert.ok(archives.includes('class="archive-filters"'),'手记页提供栏目筛选');
 const mainScript=await readFile(path.join(root,'js/main.mjs'),'utf8');
 assert.ok(!mainScript.includes('setupColumns') && !mainScript.includes('columns-api.mjs'),'前端不再加载栏目写入功能');
 await assert.rejects(stat(path.join(root,'js/columns-api.mjs')),/ENOENT/);

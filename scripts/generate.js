@@ -33,3 +33,12 @@ hexo.extend.generator.register('notebook-data', function (locals) {
     { path: 'data/search.json', data: JSON.stringify(locals.posts.sort('date', -1).map(post => ({ title: post.title, url: '/' + post.path, category: post.categories.length ? post.categories.first().name : '手记', date: post.date.format('YYYY-MM-DD'), text: post.content.replace(/<[^>]*>/g, ' ').slice(0, 800) }))) }
   ];
 });
+
+const editablePages = require('../tools/editable-pages.cjs');
+hexo.extend.helper.register('compose_editable_page',function(page, body){
+ const key = this.is_home() ? 'home' : page.kind || (page.path === 'archives/index.html' ? 'archives' : page.path === 'about/index.html' ? 'about' : '');
+ const entries = hexo.locals.get('data').pages;
+ const entry = entries?.[key];
+ if(key==='about' && entry?.css) return '<style>'+entry.css.replace(/<\/style/gi,'<\\/style')+'</style>'+body;
+ return editablePages.compose(body,entry);
+});
