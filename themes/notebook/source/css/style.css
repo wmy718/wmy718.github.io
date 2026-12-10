@@ -13,3 +13,6 @@
 
 /* Compact notebook indexes */
 .projects-list,.projects-caption{max-width:none;width:100%;margin-inline:auto}.project-row{padding-block:16px!important;gap:24px}.project-content h2{font-size:26px;margin:2px 0 6px}.project-meta{margin-top:6px;gap:18px}.project-readme{margin-top:6px}.project-index{min-width:32px}.projects-caption{padding-block:12px}.archive-row{padding-block:18px!important;align-items:center}.archive-row h2{font-size:19px;margin:0}.archive-row p,.archive-row .note-category{display:none}.note-pagination{display:flex;gap:8px;margin-block:28px}.note-pagination button{padding:8px 13px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}.note-pagination [aria-current=page]{background:#244d3e;color:white}.question-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid #d7ddce}.leetcode-list{margin-bottom:60px}.leetcode-list summary{cursor:pointer;padding:18px 0}.segmented>span{padding:10px 16px;display:block;color:#244d3e;font-weight:bold}@media(max-width:600px){.question-row{flex-direction:column;gap:5px}}
+
+/* Keep the home introduction together on wide screens. */
+@media(min-width:901px){.hero{grid-template-columns:minmax(360px,480px) minmax(0,1fr);gap:48px;padding:40px 0 48px}.code-map{transform:none}}
