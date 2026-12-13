@@ -1,4 +1,4 @@
-let activityRequest;
+let activityRequest, redrawCalendar;
 const { summarize, shanghaiDate } = await import('./activity-core.mjs'+new URL(import.meta.url).search);
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -135,6 +135,11 @@ async function setupActivity() {
     render();
   }));
   yearSelect.addEventListener('change', render);
+  redrawCalendar=next=>{
+   data=next;
+   entries.splice(0,entries.length,...Object.values(data.sources).flatMap(s=>s.commits||[]));
+   render();
+  };
   render();
 }
 
@@ -203,6 +208,26 @@ $$('.prose pre').forEach(pre => {
 
 setupSearch();
 setupActivity();
+if($('.commit-timeline')||$('[data-activity]')){
+ refreshTimelines();
+ let lastCheck=Date.now();
+ async function checkUpdates(){
+  if(document.hidden||Date.now()-lastCheck<15000)return;
+  lastCheck=Date.now();
+  try{
+   const data=await (await loadActivity()).json();
+   const before=JSON.stringify(Object.values(data.sources).map(s=>s.commits?.map(c=>c.sha)));
+   await refreshProjects(data);
+   activityRequest=Promise.resolve({ok:true,json:async()=>structuredClone(data)});
+   if(before!==JSON.stringify(Object.values(data.sources).map(s=>s.commits?.map(c=>c.sha)))){
+    redrawCalendar?.(data);
+    await refreshTimelines();
+   }
+  }catch{}
+ }
+ document.addEventListener('visibilitychange',checkUpdates);
+ setInterval(checkUpdates,90000);
+}
 
 const selectedProject=new URLSearchParams(location.search).get('repo');
 if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===selectedProject);if(row){const readme=$('details',row);if(readme)readme.open=true;row.scrollIntoView({block:'start'});}}
@@ -211,7 +236,7 @@ if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===s
 function loadActivity(){
  const read=async response=>{if(!response.ok)throw Error('activity');return response.json();};
  const snapshot=()=>fetch('/data/activity.json',{cache:'no-cache'}).then(read);
- const live=()=>fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(30000)}).then(read);
+ const live=()=>fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(4000)}).then(read);
  return activityRequest ||= Promise.allSettled([snapshot(),live()]).then(async ([saved,fresh])=>{
   if(saved.status!=='fulfilled'&&fresh.status!=='fulfilled')throw Error('activity');
   const data=saved.value||fresh.value;
@@ -221,10 +246,7 @@ function loadActivity(){
     if(latest?.account===baseline?.account && (!latest?.stale && (baseline?.stale || Date.parse(latest.updatedAt)>=Date.parse(baseline.updatedAt)))) data.sources[key]=latest;
    }
   }
-  const gh=data.sources.github;
-  if(gh?.account && (gh.stale || !(Date.now()-Date.parse(gh.updatedAt)<900000))){
-   try{await updateGithub(gh)}catch{/* Keep the saved activity when public API access is limited. */}
-  }
+  await refreshProjects(data);
   return {ok:true,json:async()=>structuredClone(data)};
  });
 }
@@ -275,4 +297,21 @@ async function updateGithub(gh){
  if(results.length===changed.length&&results.every(r=>r.status==='fulfilled')){
   gh.updatedAt=new Date().toISOString();gh.stale=false;gh.error=null;
  }
+}
+
+async function refreshProjects(data){
+ await Promise.allSettled([updateGithub(data.sources.github),updateGitee(data.sources.gitee)]);
+}
+async function updateGitee(gt){
+ const repo=gt.repositories[0];
+ const root='https://gitee.com/'+encodeURIComponent(gt.account)+'/'+encodeURIComponent(repo.name);
+ const response=await fetch(root.replace('gitee.com/','gitee.com/api/v5/repos/')+'/commits?sha='+encodeURIComponent(repo.branch)+'&per_page=30',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+ if(!response.ok)throw Error('gitee');
+ const commits=new Map(gt.commits.map(c=>[c.sha,c]));
+ for(const c of await response.json()){
+  if(c.author?.login?.toLowerCase()!==gt.account.toLowerCase()||commits.has(c.sha))continue;
+  commits.set(c.sha,{platform:'gitee',repo:repo.name,sha:c.sha,url:root+'/commit/'+c.sha,message:c.commit.message.split('\n')[0],timestamp:c.commit.committer.date,date:shanghaiDate(c.commit.author.date)});
+ }
+ gt.commits=[...commits.values()].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
+ gt.updatedAt=new Date().toISOString();gt.stale=false;gt.error=null;
 }
