@@ -212,14 +212,18 @@ function loadActivity(){
  const read=async response=>{if(!response.ok)throw Error('activity');return response.json();};
  const snapshot=()=>fetch('/data/activity.json',{cache:'no-cache'}).then(read);
  const live=()=>fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(30000)}).then(read);
- return activityRequest ||= Promise.allSettled([snapshot(),live()]).then(([saved,fresh])=>{
+ return activityRequest ||= Promise.allSettled([snapshot(),live()]).then(async ([saved,fresh])=>{
   if(saved.status!=='fulfilled'&&fresh.status!=='fulfilled')throw Error('activity');
   const data=saved.value||fresh.value;
   if(fresh.value&&saved.value){
    for(const key of ['github','gitee']){
     const latest=fresh.value.sources[key],baseline=saved.value.sources[key];
-    if(latest?.account===baseline?.account && (!latest?.stale || baseline?.stale)) data.sources[key]=latest;
+    if(latest?.account===baseline?.account && (!latest?.stale && (baseline?.stale || Date.parse(latest.updatedAt)>=Date.parse(baseline.updatedAt)))) data.sources[key]=latest;
    }
+  }
+  const gh=data.sources.github;
+  if(gh?.account && (gh.stale || !(Date.now()-Date.parse(gh.updatedAt)<900000))){
+   try{await updateGithub(gh)}catch{/* Keep the saved activity when public API access is limited. */}
   }
   return {ok:true,json:async()=>structuredClone(data)};
  });
@@ -243,4 +247,32 @@ async function refreshTimelines(){
   const latest=Object.values(data.sources).flatMap(s=>s.commits||[]).sort((a,b)=>Date.parse(b.timestamp||b.date)-Date.parse(a.timestamp||a.date))[0];
   const hero=$('.hero-links .quiet-link');if(hero&&latest&&latest.platform!=='blog')hero.href=latest.platform==='gitee'?'/algorithms/':'/projects/?repo='+encodeURIComponent(latest.repo)+'#project-'+encodeURIComponent(latest.repo);
  }catch{}
+}
+
+async function updateGithub(gh){
+ const get=async path=>{
+  const response=await fetch('https://api.github.com/'+path,{signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw Error('github');
+  return response.json();
+ };
+ const account=gh.account.toLowerCase();
+ const repos=await get('users/'+encodeURIComponent(account)+'/repos?sort=pushed&per_page=100');
+ const changed=repos.filter(r=>!r.private&&!r.fork&&r.name!==account+'.github.io'&&
+  !gh.repositories.some(old=>old.name===r.name&&old.updatedAt===r.pushed_at));
+ const commits=new Map(gh.commits.map(c=>[c.sha,c]));
+ const results=await Promise.allSettled(changed.slice(0,8).map(async r=>{
+  const items=await get('repos/'+encodeURIComponent(account)+'/'+encodeURIComponent(r.name)+'/commits?per_page=100&sha='+encodeURIComponent(r.default_branch));
+  for(const c of items){
+   if(c.author?.login?.toLowerCase()!==account||commits.has(c.sha))continue;
+   const timestamp=c.commit.committer.date;
+   commits.set(c.sha,{platform:'github',repo:r.name,sha:c.sha,url:c.html_url,message:c.commit.message.split('\n')[0],timestamp,date:shanghaiDate(c.commit.author.date)});
+  }
+  const repo={name:r.name,title:r.name,url:r.html_url,branch:r.default_branch,updatedAt:r.pushed_at,stars:r.stargazers_count};
+  const old=gh.repositories.find(x=>x.name===r.name);
+  if(old)Object.assign(old,repo);else gh.repositories.push(repo);
+ }));
+ gh.commits=[...commits.values()].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
+ if(results.length===changed.length&&results.every(r=>r.status==='fulfilled')){
+  gh.updatedAt=new Date().toISOString();gh.stale=false;gh.error=null;
+ }
 }
