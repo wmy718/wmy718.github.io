@@ -25,5 +25,14 @@
     "timestamp": "2026-12-15T09:24:33.887Z",
     "message": "更新笔记栏目",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-3e834ef45b080fbe41af63c04e77f5a9817eb8500792a98d19db5726c1655992",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T09:28:30.186Z",
+    "message": "更新笔记：一台 Linux 虚拟机同时部署两个 Web 系统：从零上线 + Nginx 单端口中转实战复盘",
+    "url": "https://wmy718.github.io/"
   }
 ]
