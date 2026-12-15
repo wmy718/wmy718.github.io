@@ -16,5 +16,14 @@
     "timestamp": "2026-12-09T11:40:55.490Z",
     "message": "发布笔记：前缀和的下标怎么对应？把它画在数组的格子缝里",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-1f6bf238f1bd2bf36fefb3c27db369ed0dd5ef8c1876bb50d1cd4b16a948eaf6",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T09:24:33.887Z",
+    "message": "更新笔记栏目",
+    "url": "https://wmy718.github.io/"
   }
 ]
