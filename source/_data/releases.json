@@ -43,5 +43,14 @@
     "timestamp": "2026-12-15T12:42:52.485Z",
     "message": "更新笔记：一台 Linux 虚拟机同时部署两个 Web 系统：从零上线 + Nginx 单端口中转实战复盘",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-e52fd48a69c8c8eb801d30d605ead31196fa1c39b9e0f08652b327202ba09e27",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-16",
+    "timestamp": "2026-12-16T14:35:10.440Z",
+    "message": "更新笔记：前缀和与差分的下标为什么总差一位？从一维数组到二维邮票问题",
+    "url": "https://wmy718.github.io/"
   }
 ]
