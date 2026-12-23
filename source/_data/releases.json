@@ -70,5 +70,14 @@
     "timestamp": "2026-12-23T13:07:41.386Z",
     "message": "更新笔记：如何让 AI 知道一段文字属于哪个标题？从一段 Python 代码理解 Markdown 语义切分",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-0d23315620921de7de376ceb960144e1a54c36d8803f8b5e93f57df1dd07eab4",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T13:31:07.647Z",
+    "message": "更新笔记：RAG 中的文本分块与重叠机制是如何实现的？跟着 Python 代码走一遍",
+    "url": "https://wmy718.github.io/"
   }
 ]
