@@ -61,5 +61,14 @@
     "timestamp": "2026-12-23T13:04:46.740Z",
     "message": "更新笔记栏目",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-d583f37e13d80da216c56bb689bdbed89becc3edece3d0784e31a705bb466254",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T13:07:41.386Z",
+    "message": "更新笔记：如何让 AI 知道一段文字属于哪个标题？从一段 Python 代码理解 Markdown 语义切分",
+    "url": "https://wmy718.github.io/"
   }
 ]
