@@ -52,5 +52,14 @@
     "timestamp": "2026-12-16T14:35:10.440Z",
     "message": "更新笔记：前缀和与差分的下标为什么总差一位？从一维数组到二维邮票问题",
     "url": "https://wmy718.github.io/"
+  },
+  {
+    "sha": "blog-11649cd00689bb34952b78956e277303b39fcd3e1e5688a2a587591ca6dfbb94",
+    "platform": "blog",
+    "repo": "技术手记",
+    "date": "2026-12-23",
+    "timestamp": "2026-12-23T13:04:46.740Z",
+    "message": "更新笔记栏目",
+    "url": "https://wmy718.github.io/"
   }
 ]
