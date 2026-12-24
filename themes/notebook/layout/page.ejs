@@ -26,8 +26,11 @@
 <!-- /editable-module -->
 <!-- editable-module:算法提交 -->
 <section class="algorithm-log"><div class="section-heading"><div><span class="section-number">RECENT COMMITS</span><h2>最近的学习记录</h2></div><span class="muted">Gitee / Study_Code</span></div><%- partial('_partial/timeline',{groups:commit_timeline(recent_commits({sources:{gitee:gt}},3),activity)}) %></section>
+<% } else if (page.path.startsWith('about/')) { %>
+<article class="standalone-page bookplate"><header class="page-intro"><span class="section-number">ABOUT / 关于</span><h1><%= page.title %></h1><p><%= page.description || '' %></p></header><div class="prose"><%- page.content %></div>
+<div class="seal">Minyu / 手记</div></article>
 <% } else { %>
-<article class="standalone-page"><header class="page-intro"><span class="section-number">ABOUT / 关于这里</span><h1><%= page.title %></h1><p><%= page.description || '' %></p></header><div class="prose"><%- page.content %></div></article>
+<article class="standalone-page not-found-page"><header class="page-intro"><span class="section-number">404 / NOT FOUND</span><h1><%= page.title %></h1><% if(page.description) { %><p><%= page.description %></p><% } %></header><div class="prose"><%- page.content %></div></article>
 <% } %>
 
 <% } %>

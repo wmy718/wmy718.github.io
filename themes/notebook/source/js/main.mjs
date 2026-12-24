@@ -1,5 +1,5 @@
 let activityRequest, redrawCalendar;
-const { summarize, shanghaiDate } = await import('./activity-core.mjs'+new URL(import.meta.url).search);
+const { summarize, shanghaiDate } = await import('./activity-core.mjs' + new URL(import.meta.url).search);
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -9,6 +9,20 @@ const element = (tag, text, className) => {
   if (className) node.className = className;
   return node;
 };
+
+function setupZoomGuard() {
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey) event.preventDefault();
+  }, { passive: false });
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey)) return;
+    if (['+', '-', '=', '_', '0'].includes(event.key) || ['NumpadAdd', 'NumpadSubtract', 'Numpad0'].includes(event.code)) {
+      event.preventDefault();
+    }
+  });
+  document.addEventListener('gesturestart', event => event.preventDefault(), { passive: false });
+  document.addEventListener('gesturechange', event => event.preventDefault(), { passive: false });
+}
 
 async function setupActivity() {
   const panel = $('[data-activity]');
@@ -120,6 +134,10 @@ async function setupActivity() {
     const initial = activeButtons.find(button => button.dataset.date === selectedDay) || [...activeButtons].reverse().find(button => summary.days[button.dataset.date]) || activeButtons.at(-1);
     if (initial) initial.tabIndex = 0;
     if (selectedDay && initial) showDay(initial.dataset.date, summary, initial);
+    const scroller = $('.heatmap-scroll', panel);
+    if (scroller && !selectedDay) {
+      requestAnimationFrame(() => { scroller.scrollLeft = scroller.scrollWidth; });
+    }
     const sourceNames = source === 'all' ? ['github', 'gitee'] : [source];
     status.textContent = sourceNames.map(key => {
       const s = data.sources[key];
@@ -135,10 +153,10 @@ async function setupActivity() {
     render();
   }));
   yearSelect.addEventListener('change', render);
-  redrawCalendar=next=>{
-   data=next;
-   entries.splice(0,entries.length,...Object.values(data.sources).flatMap(s=>s.commits||[]));
-   render();
+  redrawCalendar = next => {
+    data = next;
+    entries.splice(0, entries.length, ...Object.values(data.sources).flatMap(s => s.commits || []));
+    render();
   };
   render();
 }
@@ -148,48 +166,80 @@ function setupSearch() {
   const input = $('#search-input');
   const status = $('#search-status');
   const results = $('#search-results');
+  if (!dialog || !input) return;
   let indexPromise;
   let sequence = 0;
   const load = () => indexPromise ||= fetch('/data/search.json').then(response => {
     if (!response.ok) throw new Error('加载失败');
     return response.json();
   }).catch(error => { indexPromise = null; throw error; });
-  const open = () => { dialog.showModal(); input.focus(); };
-  $('#search-open').addEventListener('click', open);
-  $('#search-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if (event.target === dialog && (event.clientX < dialog.getBoundingClientRect().left || event.clientX > dialog.getBoundingClientRect().right || event.clientY < dialog.getBoundingClientRect().top || event.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
-  document.addEventListener('keydown', event => {
-    if (event.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName) && !document.activeElement.isContentEditable && !dialog.open) { event.preventDefault(); open(); }
-  });
-  input.addEventListener('input', async () => {
+  const renderList = (matches, isDefault = false) => {
+    results.replaceChildren();
+    if (!matches.length) {
+      status.textContent = isDefault ? '暂无手记。' : '没有匹配的手记，试试其他关键词。';
+      return;
+    }
+    status.textContent = isDefault ? `最近 ${matches.length} 篇手记，可输入关键词筛选` : `找到 ${matches.length} 篇相关手记`;
+    for (const post of matches) {
+      const link = element('a', undefined, 'search-result');
+      link.href = post.url;
+      link.append(element('small', `${post.category} / ${post.date}`), element('strong', post.title), element('p', post.text.replace(/\s+/g, ' ').slice(0, 100) + '…'));
+      results.append(link);
+    }
+  };
+  const run = async () => {
     const id = ++sequence;
     const query = input.value.trim().toLocaleLowerCase();
-    results.replaceChildren();
-    if (!query) { status.textContent = '输入关键词开始搜索。'; return; }
-    status.textContent = '正在查找…';
+    status.textContent = query ? '正在查找…' : '正在读取最近手记…';
     try {
       const index = await load();
       if (id !== sequence) return;
+      if (!query) { renderList(index.slice(0, 5), true); return; }
       const matches = index.filter(post => `${post.title} ${post.text} ${post.category}`.toLocaleLowerCase().includes(query));
-      status.textContent = matches.length ? `找到 ${matches.length} 篇相关手记` : '还没有相关手记，试试其他关键词。';
-      for (const post of matches) {
-        const link = element('a', undefined, 'search-result');
-        link.href = post.url;
-        link.append(element('small', `${post.category} / ${post.date}`), element('strong', post.title), element('p', post.text.replace(/\s+/g, ' ').slice(0, 100) + '…'));
-        results.append(link);
-      }
-    } catch { if (id === sequence) status.textContent = '搜索索引暂不可用，请修改关键词重试或前往手记页。'; }
+      renderList(matches, false);
+    } catch { if (id === sequence) status.textContent = '搜索索引暂不可用，请稍后重试或前往手记页。'; }
+  };
+  const open = () => { dialog.showModal(); input.focus(); run(); };
+  $('#search-open')?.addEventListener('click', open);
+  $('#search-close')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName || '') && !document.activeElement?.isContentEditable && !dialog.open) { event.preventDefault(); open(); }
   });
+  input.addEventListener('input', run);
 }
 
-const noteRows=$$('[data-note-category]');
-if($('.archive-filters')){
- let category=new URLSearchParams(location.search).get('category')||'all',page=1;
- if(!$('[data-category]').some(n=>n.dataset.category===category))category='all';
- $('[data-category]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.category===category)));
- const nav=element('nav',undefined,'note-pagination');nav.setAttribute('aria-label','笔记分页');$('.archive-list').after(nav);
- function renderNotes(){const rows=noteRows.filter(n=>category==='all'||n.dataset.noteCategory===category);const total=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,total);noteRows.forEach(n=>n.hidden=true);rows.slice((page-1)*10,page*10).forEach(n=>n.hidden=false);$('#column-empty').hidden=rows.length>0;nav.replaceChildren();for(let i=1;i<=total;i++){const b=element('button',String(i));b.type='button';b.setAttribute('aria-current',i===page?'page':'false');b.onclick=()=>{page=i;renderNotes()};nav.append(b)}}
- $('.archive-filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;page=1;$$('[data-category]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));renderNotes()});renderNotes();
+const noteRows = $$('[data-note-category]');
+if ($('.archive-filters')) {
+  let category = new URLSearchParams(location.search).get('category') || 'all', page = 1;
+  if (!$$('[data-category]').some(n => n.dataset.category === category)) category = 'all';
+  $$('[data-category]').forEach(n => n.setAttribute('aria-pressed', String(n.dataset.category === category)));
+  const nav = element('nav', undefined, 'note-pagination'); nav.setAttribute('aria-label', '笔记分页'); $('.archive-list').after(nav);
+  function renderNotes() {
+    const rows = noteRows.filter(n => category === 'all' || n.dataset.noteCategory === category);
+    const total = Math.max(1, Math.ceil(rows.length / 10));
+    page = Math.min(page, total);
+    noteRows.forEach(n => n.hidden = true);
+    rows.slice((page - 1) * 10, page * 10).forEach(n => n.hidden = false);
+    $('#column-empty').hidden = rows.length > 0;
+    nav.replaceChildren();
+    for (let i = 1; i <= total; i++) {
+      const b = element('button', String(i));
+      b.type = 'button';
+      b.setAttribute('aria-current', i === page ? 'page' : 'false');
+      b.onclick = () => { page = i; renderNotes(); };
+      nav.append(b);
+    }
+  }
+  $('.archive-filters').addEventListener('click', e => {
+    const b = e.target.closest('[data-category]');
+    if (!b) return;
+    category = b.dataset.category;
+    page = 1;
+    $$('[data-category]').forEach(n => n.setAttribute('aria-pressed', String(n === b)));
+    renderNotes();
+  });
+  renderNotes();
 }
 
 $$('.prose pre').forEach(pre => {
@@ -199,119 +249,172 @@ $$('.prose pre').forEach(pre => {
   button.type = 'button';
   button.setAttribute('aria-label', '复制代码');
   button.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(code.textContent); button.textContent = '已复制'; }
-    catch { button.textContent = '请选中代码复制'; }
-    setTimeout(() => button.textContent = '复制', 1800);
+    try { await navigator.clipboard.writeText(code.textContent); button.textContent = '已复制 ✓'; button.classList.add('copied'); }
+    catch { button.textContent = '请选中复制'; }
+    setTimeout(() => { button.textContent = '复制'; button.classList.remove('copied'); }, 1800);
   });
   pre.append(button);
 });
 
+setupZoomGuard();
 setupSearch();
 setupActivity();
-if($('.commit-timeline')||$('[data-activity]')){
- refreshTimelines();
- let lastCheck=Date.now();
- async function checkUpdates(){
-  if(document.hidden||Date.now()-lastCheck<15000)return;
-  lastCheck=Date.now();
-  try{
-   const data=await (await loadActivity()).json();
-   const before=JSON.stringify(Object.values(data.sources).map(s=>s.commits?.map(c=>c.sha)));
-   await refreshProjects(data);
-   activityRequest=Promise.resolve({ok:true,json:async()=>structuredClone(data)});
-   if(before!==JSON.stringify(Object.values(data.sources).map(s=>s.commits?.map(c=>c.sha)))){
-    redrawCalendar?.(data);
-    await refreshTimelines();
-   }
-  }catch{}
- }
- document.addEventListener('visibilitychange',checkUpdates);
- setInterval(checkUpdates,90000);
-}
-
-const selectedProject=new URLSearchParams(location.search).get('repo');
-if(selectedProject){const row=$$('[data-project]').find(n=>n.dataset.project===selectedProject);if(row){const readme=$('details',row);if(readme)readme.open=true;row.scrollIntoView({block:'start'});}}
-
-
-function loadActivity(){
- const read=async response=>{if(!response.ok)throw Error('activity');return response.json();};
- const snapshot=()=>fetch('/data/activity.json',{cache:'no-cache'}).then(read);
- const live=()=>fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity',{signal:AbortSignal.timeout(4000)}).then(read);
- return activityRequest ||= Promise.allSettled([snapshot(),live()]).then(async ([saved,fresh])=>{
-  if(saved.status!=='fulfilled'&&fresh.status!=='fulfilled')throw Error('activity');
-  const data=saved.value||fresh.value;
-  if(fresh.value&&saved.value){
-   for(const key of ['github','gitee']){
-    const latest=fresh.value.sources[key],baseline=saved.value.sources[key];
-    if(latest?.account===baseline?.account && (!latest?.stale && (baseline?.stale || Date.parse(latest.updatedAt)>=Date.parse(baseline.updatedAt)))) data.sources[key]=latest;
-   }
+if ($('.commit-timeline') || $('[data-activity]')) {
+  refreshTimelines();
+  let lastCheck = Date.now();
+  async function checkUpdates() {
+    if (document.hidden || Date.now() - lastCheck < 15000) return;
+    lastCheck = Date.now();
+    try {
+      const data = await (await loadActivity()).json();
+      const before = JSON.stringify(Object.values(data.sources).map(s => s.commits?.map(c => c.sha)));
+      await refreshProjects(data);
+      activityRequest = Promise.resolve({ ok: true, json: async () => structuredClone(data) });
+      if (before !== JSON.stringify(Object.values(data.sources).map(s => s.commits?.map(c => c.sha)))) {
+        redrawCalendar?.(data);
+        await refreshTimelines();
+      }
+    } catch {}
   }
-  await refreshProjects(data);
-  return {ok:true,json:async()=>structuredClone(data)};
- });
-}
-async function refreshTimelines(){
- try{
-  const response=await loadActivity(),data=await response.json();
-  for(const timeline of $$('.commit-timeline')){
-   const home=!!timeline.closest('.recent-commits-section');
-   const algorithm=location.pathname.startsWith('/algorithms');
-   const entries=Object.entries(data.sources).filter(([key])=>home||key===(algorithm?'gitee':'github')).flatMap(([,v])=>v.commits||[]).sort((a,b)=>Date.parse(b.timestamp||b.date)-Date.parse(a.timestamp||a.date));
-   const seen=new Set();const selected=entries.filter(e=>{if(seen.has(e.sha))return false;seen.add(e.sha);return true}).slice(0,home?6:3);
-   if(!selected.length)continue;timeline.replaceChildren();const days=new Map();
-   for(const c of selected){const day=c.timestamp?shanghaiDate(c.timestamp):c.date;if(!days.has(day)){const li=element('li',undefined,'timeline-day');const heading=element('h3',day,'timeline-date'),rows=element('div',undefined,'timeline-entries');li.append(heading,rows);timeline.append(li);days.set(day,rows)}
-    const source=data.sources[c.platform]||{},repo=source.repositories?.find(r=>r.name===c.repo);const article=element('article',undefined,'timeline-entry');const action=element('div',undefined,'timeline-action');action.append(element('span',c.platform==='blog'?'发布博客更新':'↑ 提交到 '+(source.account||'')+'/'+c.repo+(repo?.branch?' 的 '+repo.branch+' 分支':'')),element('span',c.platform==='blog'?'博客发布':c.platform==='github'?'GitHub':'Gitee','timeline-platform'));
-    const row=element('div',undefined,'timeline-commit');if(source.avatar){const avatar=element('img',undefined,'commit-avatar');avatar.src=source.avatar;avatar.alt='作者头像';avatar.width=24;avatar.height=24;row.append(avatar)}
-    if(c.platform!=='blog'){const sha=element('a',c.sha.slice(0,7),'commit-sha');sha.href=c.url;sha.target='_blank';sha.rel='noopener noreferrer';row.append(sha)}
-    const message=element('a',c.message,'commit-message');message.href=c.url;message.target='_blank';message.rel='noopener noreferrer';row.append(message,element('time',new Date(c.timestamp||c.date).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit'}),'commit-clock'));article.append(action,row);days.get(day).append(article);
-   }
-  }
-  const latest=Object.values(data.sources).flatMap(s=>s.commits||[]).sort((a,b)=>Date.parse(b.timestamp||b.date)-Date.parse(a.timestamp||a.date))[0];
-  const hero=$('.hero-links .quiet-link');if(hero&&latest&&latest.platform!=='blog')hero.href=latest.platform==='gitee'?'/algorithms/':'/projects/?repo='+encodeURIComponent(latest.repo)+'#project-'+encodeURIComponent(latest.repo);
- }catch{}
+  document.addEventListener('visibilitychange', checkUpdates);
+  setInterval(checkUpdates, 90000);
 }
 
-async function updateGithub(gh){
- const get=async path=>{
-  const response=await fetch('https://api.github.com/'+path,{signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw Error('github');
-  return response.json();
- };
- const account=gh.account.toLowerCase();
- const repos=await get('users/'+encodeURIComponent(account)+'/repos?sort=pushed&per_page=100');
- const changed=repos.filter(r=>!r.private&&!r.fork&&r.name!==account+'.github.io'&&
-  !gh.repositories.some(old=>old.name===r.name&&old.updatedAt===r.pushed_at));
- const commits=new Map(gh.commits.map(c=>[c.sha,c]));
- const results=await Promise.allSettled(changed.slice(0,8).map(async r=>{
-  const items=await get('repos/'+encodeURIComponent(account)+'/'+encodeURIComponent(r.name)+'/commits?per_page=100&sha='+encodeURIComponent(r.default_branch));
-  for(const c of items){
-   if(c.author?.login?.toLowerCase()!==account||commits.has(c.sha))continue;
-   const timestamp=c.commit.committer.date;
-   commits.set(c.sha,{platform:'github',repo:r.name,sha:c.sha,url:c.html_url,message:c.commit.message.split('\n')[0],timestamp,date:shanghaiDate(c.commit.author.date)});
+const selectedProject = new URLSearchParams(location.search).get('repo');
+if (selectedProject) {
+  const row = $$('[data-project]').find(n => n.dataset.project === selectedProject);
+  if (row) {
+    const readme = $('details', row);
+    if (readme) readme.open = true;
+    row.scrollIntoView({ block: 'start' });
   }
-  const repo={name:r.name,title:r.name,url:r.html_url,branch:r.default_branch,updatedAt:r.pushed_at,stars:r.stargazers_count};
-  const old=gh.repositories.find(x=>x.name===r.name);
-  if(old)Object.assign(old,repo);else gh.repositories.push(repo);
- }));
- gh.commits=[...commits.values()].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
- if(results.length===changed.length&&results.every(r=>r.status==='fulfilled')){
-  gh.updatedAt=new Date().toISOString();gh.stale=false;gh.error=null;
- }
 }
 
-async function refreshProjects(data){
- await Promise.allSettled([updateGithub(data.sources.github),updateGitee(data.sources.gitee)]);
+function loadActivity() {
+  const read = async response => { if (!response.ok) throw Error('activity'); return response.json(); };
+  const snapshot = () => fetch('/data/activity.json', { cache: 'no-cache' }).then(read);
+  const live = () => fetch('https://minyu-blog-author.reassuringfly4.chatgpt.site/api/activity', { signal: AbortSignal.timeout(4000) }).then(read);
+  return activityRequest ||= Promise.allSettled([snapshot(), live()]).then(async ([saved, fresh]) => {
+    if (saved.status !== 'fulfilled' && fresh.status !== 'fulfilled') throw Error('activity');
+    const data = saved.value || fresh.value;
+    if (fresh.value && saved.value) {
+      for (const key of ['github', 'gitee']) {
+        const latest = fresh.value.sources[key], baseline = saved.value.sources[key];
+        if (latest?.account === baseline?.account && (!latest?.stale && (baseline?.stale || Date.parse(latest.updatedAt) >= Date.parse(baseline.updatedAt)))) data.sources[key] = latest;
+      }
+    }
+    await refreshProjects(data);
+    return { ok: true, json: async () => structuredClone(data) };
+  });
 }
-async function updateGitee(gt){
- const repo=gt.repositories[0];
- const root='https://gitee.com/'+encodeURIComponent(gt.account)+'/'+encodeURIComponent(repo.name);
- const response=await fetch(root.replace('gitee.com/','gitee.com/api/v5/repos/')+'/commits?sha='+encodeURIComponent(repo.branch)+'&per_page=30',{cache:'no-store',signal:AbortSignal.timeout(8000)});
- if(!response.ok)throw Error('gitee');
- const commits=new Map(gt.commits.map(c=>[c.sha,c]));
- for(const c of await response.json()){
-  if(c.author?.login?.toLowerCase()!==gt.account.toLowerCase()||commits.has(c.sha))continue;
-  commits.set(c.sha,{platform:'gitee',repo:repo.name,sha:c.sha,url:root+'/commit/'+c.sha,message:c.commit.message.split('\n')[0],timestamp:c.commit.committer.date,date:shanghaiDate(c.commit.author.date)});
- }
- gt.commits=[...commits.values()].sort((a,b)=>Date.parse(b.timestamp)-Date.parse(a.timestamp));
- gt.updatedAt=new Date().toISOString();gt.stale=false;gt.error=null;
+
+async function refreshTimelines() {
+  try {
+    const response = await loadActivity(), data = await response.json();
+    for (const timeline of $$('.commit-timeline')) {
+      const home = !!timeline.closest('.recent-commits-section');
+      const algorithm = location.pathname.startsWith('/algorithms');
+      const entries = Object.entries(data.sources).filter(([key]) => home || key === (algorithm ? 'gitee' : 'github')).flatMap(([, v]) => v.commits || []).sort((a, b) => Date.parse(b.timestamp || b.date) - Date.parse(a.timestamp || a.date));
+      const seen = new Set();
+      const selected = entries.filter(e => { if (seen.has(e.sha)) return false; seen.add(e.sha); return true; }).slice(0, home ? 6 : 3);
+      if (!selected.length) continue;
+      timeline.replaceChildren();
+      const days = new Map();
+      for (const c of selected) {
+        const day = c.timestamp ? shanghaiDate(c.timestamp) : c.date;
+        if (!days.has(day)) {
+          const li = element('li', undefined, 'timeline-day');
+          const heading = element('h3', day, 'timeline-date'), rows = element('div', undefined, 'timeline-entries');
+          li.append(heading, rows);
+          timeline.append(li);
+          days.set(day, rows);
+        }
+        const source = data.sources[c.platform] || {}, repo = source.repositories?.find(r => r.name === c.repo);
+        const article = element('article', undefined, 'timeline-entry');
+        const action = element('div', undefined, 'timeline-action');
+        action.append(element('span', c.platform === 'blog' ? '发布博客更新' : '↑ 提交到 ' + (source.account || '') + '/' + c.repo + (repo?.branch ? ' 的 ' + repo.branch + ' 分支' : '')), element('span', c.platform === 'blog' ? '博客发布' : c.platform === 'github' ? 'GitHub' : 'Gitee', 'timeline-platform'));
+        const row = element('div', undefined, 'timeline-commit');
+        if (source.avatar) {
+          const avatar = element('img', undefined, 'commit-avatar');
+          avatar.src = source.avatar;
+          avatar.alt = '作者头像';
+          avatar.width = 24;
+          avatar.height = 24;
+          row.append(avatar);
+        }
+        if (c.platform !== 'blog') {
+          const sha = element('a', c.sha.slice(0, 7), 'commit-sha');
+          sha.href = c.url;
+          sha.target = '_blank';
+          sha.rel = 'noopener noreferrer';
+          row.append(sha);
+        }
+        const message = element('a', c.message, 'commit-message');
+        message.href = c.url;
+        message.target = '_blank';
+        message.rel = 'noopener noreferrer';
+        row.append(message, element('time', new Date(c.timestamp || c.date).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit' }), 'commit-clock'));
+        article.append(action, row);
+        days.get(day).append(article);
+      }
+    }
+    const latest = Object.values(data.sources).flatMap(s => s.commits || []).sort((a, b) => Date.parse(b.timestamp || b.date) - Date.parse(a.timestamp || a.date))[0];
+    const hero = $('.hero-links .quiet-link');
+    if (hero && latest && latest.platform !== 'blog') hero.href = latest.platform === 'gitee' ? '/algorithms/' : '/projects/?repo=' + encodeURIComponent(latest.repo) + '#project-' + encodeURIComponent(latest.repo);
+    const ghCard = $('[data-latest-github-repo]');
+    const latestRepo = (data.sources.github?.repositories || []).slice().sort((a, b) => (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0) || a.name.localeCompare(b.name))[0];
+    if (ghCard && latestRepo) {
+      ghCard.href = latestRepo.url;
+      const titleEl = $('[data-repo-title]', ghCard), descEl = $('[data-repo-desc]', ghCard);
+      const displayName = latestRepo.name === '-' ? '毕业设计' : (latestRepo.title || latestRepo.name);
+      if (titleEl) { titleEl.textContent = displayName + ' '; titleEl.append(element('span', '↗')); }
+      if (descEl) descEl.textContent = latestRepo.description ? latestRepo.description.slice(0, 42) : '最近更新的 GitHub 项目';
+    }
+  } catch {}
+}
+
+async function updateGithub(gh) {
+  const get = async path => {
+    const response = await fetch('https://api.github.com/' + path, { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw Error('github');
+    return response.json();
+  };
+  const account = gh.account.toLowerCase();
+  const repos = await get('users/' + encodeURIComponent(account) + '/repos?sort=pushed&per_page=100');
+  const changed = repos.filter(r => !r.private && !r.fork && r.name !== account + '.github.io' &&
+    !gh.repositories.some(old => old.name === r.name && old.updatedAt === r.pushed_at));
+  const commits = new Map(gh.commits.map(c => [c.sha, c]));
+  const results = await Promise.allSettled(changed.slice(0, 8).map(async r => {
+    const items = await get('repos/' + encodeURIComponent(account) + '/' + encodeURIComponent(r.name) + '/commits?per_page=100&sha=' + encodeURIComponent(r.default_branch));
+    for (const c of items) {
+      if (c.author?.login?.toLowerCase() !== account || commits.has(c.sha)) continue;
+      const timestamp = c.commit.committer.date;
+      commits.set(c.sha, { platform: 'github', repo: r.name, sha: c.sha, url: c.html_url, message: c.commit.message.split('\n')[0], timestamp, date: shanghaiDate(c.commit.author.date) });
+    }
+    const repo = { name: r.name, title: r.name, description: r.description || '', url: r.html_url, branch: r.default_branch, updatedAt: r.pushed_at, stars: r.stargazers_count };
+    const old = gh.repositories.find(x => x.name === r.name);
+    if (old) Object.assign(old, repo); else gh.repositories.push(repo);
+  }));
+  gh.commits = [...commits.values()].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+  if (results.length === changed.length && results.every(r => r.status === 'fulfilled')) {
+    gh.updatedAt = new Date().toISOString(); gh.stale = false; gh.error = null;
+  }
+}
+
+async function refreshProjects(data) {
+  await Promise.allSettled([updateGithub(data.sources.github), updateGitee(data.sources.gitee)]);
+}
+
+async function updateGitee(gt) {
+  const repo = gt.repositories[0];
+  const root = 'https://gitee.com/' + encodeURIComponent(gt.account) + '/' + encodeURIComponent(repo.name);
+  const response = await fetch(root.replace('gitee.com/', 'gitee.com/api/v5/repos/') + '/commits?sha=' + encodeURIComponent(repo.branch) + '&per_page=30', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw Error('gitee');
+  const commits = new Map(gt.commits.map(c => [c.sha, c]));
+  for (const c of await response.json()) {
+    if (c.author?.login?.toLowerCase() !== gt.account.toLowerCase() || commits.has(c.sha)) continue;
+    commits.set(c.sha, { platform: 'gitee', repo: repo.name, sha: c.sha, url: root + '/commit/' + c.sha, message: c.commit.message.split('\n')[0], timestamp: c.commit.committer.date, date: shanghaiDate(c.commit.author.date) });
+  }
+  gt.commits = [...commits.values()].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+  gt.updatedAt = new Date().toISOString(); gt.stale = false; gt.error = null;
 }

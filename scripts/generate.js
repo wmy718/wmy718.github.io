@@ -42,3 +42,26 @@ hexo.extend.helper.register('compose_editable_page',function(page, body){
  if(key==='about' && entry?.css) return '<style>'+entry.css.replace(/<\/style/gi,'<\\/style')+'</style>'+body;
  return editablePages.compose(body,entry);
 });
+hexo.extend.generator.register('publication', function ({pages, posts}) {
+  const xml = value => escapeEditorial(String(value).replace(/[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, ''));
+  const url = file => xml(new URL(file.replace(/index\.html$/, ''), hexo.config.url + '/').href);
+  const articles = posts.sort('date', -1).toArray();
+  const paths = new Set(['', ...pages.map(p => p.path), ...articles.map(p => p.path)]);
+  paths.delete('404.html');
+  paths.delete('/404.html');
+  const declaration = '<?xml version="1.0" encoding="UTF-8"?>\n';
+  const locations = [...paths].map(file => '<url><loc>' + url(file) + '</loc></url>');
+  const items = articles.map(post => {
+    const link = url(post.path);
+    const summary = post.description || post.content.replace(/<[^>]*>/g, ' ').trim().slice(0, 240);
+    return `<item><title>${xml(post.title)}</title><link>${link}</link><guid>${link}</guid>
+      <pubDate>${post.date.toDate().toUTCString()}</pubDate><description>${xml(summary)}</description></item>`;
+  });
+  return [
+    {path: 'sitemap.xml', data: declaration + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locations.join('\n')}</urlset>`},
+    {path: 'rss.xml', data: declaration + `<rss version="2.0"><channel>
+      <title>${xml(hexo.config.title)}</title><link>${url('')}</link>
+      <description>${xml(hexo.config.description)}</description><language>zh-CN</language>
+      ${items.join('\n')}</channel></rss>`}
+  ];
+});

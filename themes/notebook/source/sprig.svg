@@ -1,0 +1,52 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Main botanical stem -->
+  <path d="M54 412 C74 342, 108 268, 154 196 C190 140, 228 84, 272 24" stroke="#1E3F32" stroke-width="1.6" opacity="0.88"/>
+  <!-- Secondary shoots -->
+  <path d="M98 318 C72 292, 46 258, 28 214" stroke="#5C8374" stroke-width="1.25" opacity="0.82"/>
+  <path d="M138 228 C178 214, 224 196, 268 164" stroke="#5C8374" stroke-width="1.25" opacity="0.82"/>
+  <path d="M188 148 C166 116, 152 80, 146 42" stroke="#5C8374" stroke-width="1.15" opacity="0.78"/>
+  <path d="M222 96 C250 86, 276 74, 300 54" stroke="#5C8374" stroke-width="1.05" opacity="0.74"/>
+
+  <!-- Botanical leaves with delicate midribs -->
+  <!-- Lower left leaf -->
+  <path d="M84 348 C50 338, 24 316, 14 286 C46 286, 72 308, 84 348 Z" stroke="#1E3F32" stroke-width="1.15" fill="#5C8374" fill-opacity="0.08"/>
+  <path d="M82 344 C60 324, 38 306, 20 292" stroke="#5C8374" stroke-width="0.9"/>
+
+  <!-- Lower right sweeping leaf -->
+  <path d="M114 282 C152 276, 192 284, 224 306 C188 316, 146 308, 114 282 Z" stroke="#1E3F32" stroke-width="1.15" fill="#5C8374" fill-opacity="0.08"/>
+  <path d="M118 283 C152 288, 184 295, 214 303" stroke="#5C8374" stroke-width="0.9"/>
+
+  <!-- Left branch upper leaf -->
+  <path d="M56 268 C26 244, 16 206, 24 174 C52 192, 66 228, 56 268 Z" stroke="#1E3F32" stroke-width="1.1" fill="#5C8374" fill-opacity="0.07"/>
+  <path d="M54 264 C42 234, 32 206, 26 182" stroke="#5C8374" stroke-width="0.85"/>
+
+  <!-- Left branch inner leaf -->
+  <path d="M86 296 C78 260, 86 226, 108 198 C116 232, 110 268, 86 296 Z" stroke="#5C8374" stroke-width="1.1" fill="#5C8374" fill-opacity="0.06"/>
+  <path d="M88 292 C92 260, 98 232, 106 206" stroke="#5C8374" stroke-width="0.8"/>
+
+  <!-- Mid right branch main leaf -->
+  <path d="M196 204 C228 176, 268 160, 304 156 C284 190, 244 210, 196 204 Z" stroke="#1E3F32" stroke-width="1.15" fill="#5C8374" fill-opacity="0.08"/>
+  <path d="M200 202 C234 186, 266 172, 296 160" stroke="#5C8374" stroke-width="0.85"/>
+
+  <!-- Mid right branch lower leaf -->
+  <path d="M168 218 C196 224, 224 238, 242 260 C210 258, 184 244, 168 218 Z" stroke="#5C8374" stroke-width="1.05" fill="#5C8374" fill-opacity="0.06"/>
+  <path d="M172 220 C196 232, 218 244, 236 256" stroke="#5C8374" stroke-width="0.8"/>
+
+  <!-- Upper left shoot leaf -->
+  <path d="M168 116 C138 92, 126 56, 134 24 C162 42, 176 78, 168 116 Z" stroke="#1E3F32" stroke-width="1.1" fill="#5C8374" fill-opacity="0.08"/>
+  <path d="M166 112 C154 84, 144 56, 137 32" stroke="#5C8374" stroke-width="0.8"/>
+
+  <!-- Upper right shoot leaf -->
+  <path d="M242 86 C264 60, 290 44, 314 38 C302 68, 276 86, 242 86 Z" stroke="#5C8374" stroke-width="1.05" fill="#5C8374" fill-opacity="0.07"/>
+  <path d="M246 84 C268 68, 288 54, 308 42" stroke="#5C8374" stroke-width="0.75"/>
+
+  <!-- Crown tip leaf -->
+  <path d="M254 50 C252 28, 264 12, 282 4 C284 26, 274 44, 254 50 Z" stroke="#1E3F32" stroke-width="1.05" fill="#5C8374" fill-opacity="0.09"/>
+
+  <!-- Delicate botanical buds / berries -->
+  <circle cx="122" cy="172" r="3" stroke="#1E3F32" stroke-width="1.1" fill="#FAF8F3"/>
+  <path d="M150 202 C140 192, 130 182, 124 175" stroke="#5C8374" stroke-width="0.9"/>
+  <circle cx="218" cy="128" r="2.6" stroke="#5C8374" stroke-width="1.1" fill="#5C8374" fill-opacity="0.35"/>
+  <path d="M204 124 C208 126, 212 127, 215 128" stroke="#5C8374" stroke-width="0.85"/>
+  <circle cx="68" cy="238" r="2.5" stroke="#5C8374" stroke-width="1" fill="#FAF8F3"/>
+</svg>
